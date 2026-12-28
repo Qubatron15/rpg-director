@@ -1,49 +1,41 @@
-import { CONFIG } from '@/app/config';
-import { createApi, fetchBaseQuery } from '@reduxjs/toolkit/query/react'
+import { createApi, fakeBaseQuery } from '@reduxjs/toolkit/query/react'
 import { SceneData } from './scenesListSlice';
 import { createSelector } from '@reduxjs/toolkit';
+import * as backendService from '@/app/backend/backend-service';
+
+interface ApiError {
+    message: string;
+}
+
+/** Converts a backend service call to the result format expected by RTK Query. */
+const toQueryResult = async <T>(request: Promise<T>): Promise<{ data: T } | { error: ApiError }> => {
+    try {
+        return { data: await request };
+    } catch (error) {
+        return { error: { message: error instanceof Error ? error.message : String(error) } };
+    }
+};
 
 export const mongoDbApi = createApi({
     reducerPath: 'mongoDbApi',
-    baseQuery: fetchBaseQuery({
-        baseUrl: 'https://us-east-2.aws.neurelo.com/rest',
-        prepareHeaders: (headers, { getState }) => {
-            headers.set('X-API-KEY', CONFIG.API_CONNECTION_STRING)
-            return headers
-        }
-    }),
+    baseQuery: fakeBaseQuery<ApiError>(),
+    tagTypes: ['Scenes'],
     endpoints: (builder) => ({
-        getAllScenes: builder.query({
-            query: () => 'scenes',
+        getAllScenes: builder.query<backendService.BackendResponse<SceneData[]>, string>({
+            queryFn: () => toQueryResult(backendService.getAllScenes()),
+            providesTags: ['Scenes'],
         }),
-        addNewScene: builder.mutation({
-            query: (newSceneData: Omit<SceneData, 'id'>) => ({
-                url: 'scenes/__one',
-                method: 'POST',
-                body: newSceneData,
-            }),
+        addNewScene: builder.mutation<backendService.BackendResponse<SceneData>, Omit<SceneData, 'id'>>({
+            queryFn: (newSceneData) => toQueryResult(backendService.addScene(newSceneData)),
+            invalidatesTags: ['Scenes'],
         }),
-        deleteScene: builder.mutation({
-            query: (sceneId: string) => ({
-                url: `scenes/${sceneId}`,
-                method: 'DELETE'
-            })
+        deleteScene: builder.mutation<backendService.BackendResponse<SceneData>, string>({
+            queryFn: (sceneId) => toQueryResult(backendService.deleteScene(sceneId)),
+            invalidatesTags: ['Scenes'],
         }),
-        updateScene: builder.mutation({
-            query: ({ id, name, description, soundtrack, image, checklist }: SceneData) => {
-                const body: Omit<SceneData, 'id'> = {
-                    name,
-                    description,
-                    soundtrack,
-                    image,
-                    checklist
-                }
-                return {
-                    url: `scenes/${id}`,
-                    method: 'PATCH',
-                    body
-                }
-            }
+        updateScene: builder.mutation<backendService.BackendResponse<SceneData>, SceneData>({
+            queryFn: (sceneData) => toQueryResult(backendService.updateScene(sceneData)),
+            invalidatesTags: ['Scenes'],
         })
     })
 });
