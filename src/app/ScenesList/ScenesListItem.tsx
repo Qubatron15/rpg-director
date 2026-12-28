@@ -1,7 +1,8 @@
 import React, { useCallback, useState } from "react";
 import { Menu } from "react-native-paper";
 import { useDispatch } from "react-redux";
-import { deleteScene, SceneData } from "../store/slices/scenesListSlice";
+import { deleteScene } from "../store/slices/scenesListSlice";
+import { SceneData } from "@/shared/types/scene";
 import SceneTile from "./SceneTile";
 import { useNavigation } from "expo-router";
 import { useDeleteSceneMutation } from "../store/slices/apiSlice";

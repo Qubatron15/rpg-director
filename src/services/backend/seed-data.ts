@@ -1,4 +1,4 @@
-import { SceneData } from '../store/slices/scenesListSlice';
+import { SceneData } from '@/shared/types/scene';
 import { SEED_IMAGES } from './seed-images';
 
 /** Test scenes the mocked backend starts with. */

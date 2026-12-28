@@ -1,7 +1,7 @@
 import { createApi, fakeBaseQuery } from '@reduxjs/toolkit/query/react'
-import { SceneData } from './scenesListSlice';
+import { SceneData } from '@/shared/types/scene';
 import { createSelector } from '@reduxjs/toolkit';
-import * as backendService from '@/app/backend/backend-service';
+import * as backendService from '@/services/backend/backend-service';
 
 interface ApiError {
     message: string;

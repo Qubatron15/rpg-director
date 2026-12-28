@@ -2,10 +2,11 @@ import React, { useCallback, useState } from 'react';
 import { View, StyleSheet, ScrollView } from 'react-native';
 import { Button, List, MD3Colors, Text } from 'react-native-paper';
 import { useDispatch, useSelector } from 'react-redux';
-import { RootState } from '@/app/store/store';
+import type { RootState } from '@/store/store';
 import { pauseAudio, playAudio } from '@/app/store/slices/audioSlice';
 import * as audioService from '../audio-service';
-import { getAllScenes, SceneData } from '@/app/store/slices/scenesListSlice';
+import { getAllScenes } from '@/app/store/slices/scenesListSlice';
+import { SceneData } from '@/shared/types/scene';
 
 interface PlaylistItem {
     sceneId: string;

@@ -1,5 +1,5 @@
 import React, { useCallback, useState } from 'react';
-import { SceneChecklistItemData } from '../store/slices/scenesListSlice';
+import { SceneChecklistItemData } from '@/shared/types/scene';
 import { View, StyleSheet } from 'react-native';
 import { Chip, IconButton, MD3Colors, Text, TextInput } from 'react-native-paper';
 

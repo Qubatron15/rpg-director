@@ -1,8 +1,8 @@
 import { configureStore } from '@reduxjs/toolkit';
 import { setupListeners } from '@reduxjs/toolkit/query'
-import scenesListSlice from './slices/scenesListSlice';
-import audioSlice from './slices/audioSlice';
-import { mongoDbApi } from './slices/apiSlice';
+import scenesListSlice from '@/app/store/slices/scenesListSlice';
+import audioSlice from '@/app/store/slices/audioSlice';
+import { mongoDbApi } from '@/app/store/slices/apiSlice';
 
 export const store = configureStore({
   reducer: {

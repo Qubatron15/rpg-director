@@ -1,5 +1,5 @@
 import React from "react";
-import { SceneData } from "../store/slices/scenesListSlice";
+import { SceneData } from "@/shared/types/scene";
 import { MD3Colors, Surface, Text } from "react-native-paper";
 import { StyleSheet, Image } from 'react-native';
 

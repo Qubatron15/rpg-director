@@ -3,7 +3,7 @@ import { StyleSheet } from "react-native";
 import { IconButton, MD3Colors, Modal, Portal, Surface, Text } from "react-native-paper";
 import ModalPlaylist from "../ModalPlaylist/ModalPlaylist";
 import { useDispatch, useSelector } from "react-redux";
-import { RootState } from "@/app/store/store";
+import type { RootState } from "@/store/store";
 import { pauseAudio, playAudio } from "@/app/store/slices/audioSlice";
 import * as audioService from "../audio-service";
 
