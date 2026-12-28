@@ -5,7 +5,7 @@ import { useDispatch, useSelector } from 'react-redux';
 import type { RootState } from '@/store/store';
 import { pauseAudio, playAudio } from '../store/audioSlice';
 import * as audioService from '../services/audio-service';
-import { getAllScenes } from '@/app/store/slices/scenesListSlice';
+import { getAllScenes } from '@/features/scenes/store/scenesListSlice';
 import { SceneData } from '@/shared/types/scene';
 
 interface PlaylistItem {

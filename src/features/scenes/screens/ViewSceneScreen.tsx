@@ -4,13 +4,13 @@ import { Chip, Divider, FAB, MD3Colors, Surface, Text } from "react-native-paper
 import { useFocusEffect, useNavigation, useRoute } from "@react-navigation/native";
 import { useSelector } from "react-redux";
 import type { RootState } from "@/store/store";
-import { getSceneById } from "../store/slices/scenesListSlice";
+import { getSceneById } from "../store/scenesListSlice";
 import { SceneChecklistItemData } from "@/shared/types/scene";
-import LoaderIndicator from "../LoaderIndicator";
+import LoaderIndicator from "../components/LoaderIndicator";
 import BottomPlayer from "@/features/audio/components/BottomPlayer";
-import { useUpdateSceneMutation } from "../store/slices/apiSlice";
+import { useUpdateSceneMutation } from "../store/scenesApi";
 
-const ViewScene: React.FC = () => {
+const ViewSceneScreen: React.FC = () => {
   const navigation = useNavigation();
   const route = useRoute();
   const sceneId = (route.params as { sceneId: string }).sceneId;
@@ -60,7 +60,7 @@ const ViewScene: React.FC = () => {
   }
 
   const handleEditScene = () => {
-    navigation.navigate('AddSceneForm/AddSceneForm', { sceneId: selectedSceneData.id });
+    navigation.navigate('scene-form', { sceneId: selectedSceneData.id });
   }
 
   if (!selectedSceneData) return null;
@@ -166,4 +166,4 @@ const styles = StyleSheet.create({
   },
 });
 
-export default ViewScene;
+export default ViewSceneScreen;

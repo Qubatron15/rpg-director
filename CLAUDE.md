@@ -16,7 +16,7 @@ There are no tests. Don't run `npm run lint`: ESLint is not installed, and the c
 ## Key facts
 
 - The backend is a mock in `src/services/backend/`. It keeps data in memory, so restarting the app or reloading the page resets it to the seed scenes.
-- Route files live in `src/app/`, and Expo Router treats every file there as a route. For now that folder also holds the scenes components and store slices; the refactor moves them out.
+- Route files live in `src/app/`, and Expo Router treats every file there as a route. Keep them thin: screens, components and store slices live in `src/features/<feature>/`.
 - `src/services/backend/seed-images.ts` holds about 34 KB of base64. Don't read it.
 
 ## Docs

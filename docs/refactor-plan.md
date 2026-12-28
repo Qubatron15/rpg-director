@@ -22,7 +22,7 @@ Outcome: thin routes, one folder per feature, a clear dependency direction, and 
 | 3 | Move `app/` to `src/app/` | done |
 | 4 | Extract shared types, backend, store setup | done |
 | 5 | Extract the audio feature | done |
-| 6 | Extract the scenes feature, thin routes | todo |
+| 6 | Extract the scenes feature, thin routes | done |
 | 7 | Audio hook | todo |
 | 8 | Scene list and scene view hooks | todo |
 | 9 | Scene form hook | todo |

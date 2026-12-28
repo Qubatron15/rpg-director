@@ -1,11 +1,11 @@
 import React, { useCallback, useState } from "react";
 import { Menu } from "react-native-paper";
 import { useDispatch } from "react-redux";
-import { deleteScene } from "../store/slices/scenesListSlice";
+import { deleteScene } from "../store/scenesListSlice";
 import { SceneData } from "@/shared/types/scene";
 import SceneTile from "./SceneTile";
 import { useNavigation } from "expo-router";
-import { useDeleteSceneMutation } from "../store/slices/apiSlice";
+import { useDeleteSceneMutation } from "../store/scenesApi";
 import { Pressable, View, StyleSheet } from "react-native";
 
 interface ScenesListItemProps {
@@ -31,12 +31,12 @@ const ScenesListItem: React.FC<ScenesListItemProps> = ({ sceneData, viewMode }: 
 
     const handleViewScene = useCallback(() => {
         setMenuVisible(false);
-        navigation.navigate('ViewScene/ViewScene', { sceneId: sceneData.id });
+        navigation.navigate('view-scene', { sceneId: sceneData.id });
     }, []);
 
     const handleEditScene = useCallback(() => {
         setMenuVisible(false);
-        navigation.navigate('AddSceneForm/AddSceneForm', { sceneId: sceneData.id });
+        navigation.navigate('scene-form', { sceneId: sceneData.id });
     }, []);
 
     const handleDeleteScene = useCallback(async () => {

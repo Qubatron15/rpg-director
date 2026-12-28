@@ -9,8 +9,8 @@ export default function RootLayout() {
       <PaperProvider>
         <Stack>
           <Stack.Screen name="index" options={{ title: 'Scenes' }} />
-          <Stack.Screen name="AddSceneForm/AddSceneForm" options={{ title: 'Add/Edit scene' }} />
-          <Stack.Screen name="ViewScene/ViewScene" />
+          <Stack.Screen name="scene-form" options={{ title: 'Add/Edit scene' }} />
+          <Stack.Screen name="view-scene" />
         </Stack>
       </PaperProvider >
     </Provider >

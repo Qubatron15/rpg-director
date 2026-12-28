@@ -2,17 +2,17 @@ import React, { useState, useCallback, useEffect } from 'react';
 import { View, StyleSheet, Alert, Image, ScrollView } from 'react-native';
 import { Button, HelperText, TextInput, Text, IconButton, MD3Colors, Menu, Surface, Divider } from 'react-native-paper';
 import { useDispatch, useSelector } from 'react-redux';
-import { getSceneById } from '../store/slices/scenesListSlice';
+import { getSceneById } from '../store/scenesListSlice';
 import { SceneChecklistItemData, SceneData } from '@/shared/types/scene';
 import { useNavigation, useRoute } from '@react-navigation/native';
-import { useAddNewSceneMutation, useUpdateSceneMutation } from '../store/slices/apiSlice';
+import { useAddNewSceneMutation, useUpdateSceneMutation } from '../store/scenesApi';
 import type { RootState } from '@/store/store';
-import LoaderIndicator from '../LoaderIndicator';
+import LoaderIndicator from '../components/LoaderIndicator';
 import * as ImagePicker from 'expo-image-picker';
-import SceneChecklist from './SceneChecklist';
+import SceneChecklist from '../components/SceneChecklist';
 
 
-const AddSceneForm: React.FC = () => {
+const SceneFormScreen: React.FC = () => {
   const dispatch = useDispatch();
   const navigation = useNavigation();
   const route = useRoute();
@@ -310,4 +310,4 @@ const styles = StyleSheet.create({
   },
 });
 
-export default AddSceneForm;
+export default SceneFormScreen;

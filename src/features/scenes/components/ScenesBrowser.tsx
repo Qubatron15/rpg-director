@@ -2,14 +2,14 @@ import { useNavigation } from 'expo-router';
 import React, { useCallback, useEffect } from 'react';
 import { View, StyleSheet } from 'react-native';
 import { FAB, IconButton, SegmentedButtons, Text } from 'react-native-paper';
-import ScenesList from './ScenesList/ScenesList';
-import ScenesMap from './ScenesMap/ScenesMap';
+import ScenesList from './ScenesList';
+import ScenesMap from './ScenesMap';
 import BottomPlayer from '@/features/audio/components/BottomPlayer';
-import { useLazyGetAllScenesQuery } from './store/slices/apiSlice';
-import { initScenesList } from './store/slices/scenesListSlice';
+import { useLazyGetAllScenesQuery } from '../store/scenesApi';
+import { initScenesList } from '../store/scenesListSlice';
 import { useDispatch } from 'react-redux';
 
-const App: React.FC = () => {
+const ScenesBrowser: React.FC = () => {
     const navigation = useNavigation();
     const dispatch = useDispatch();
     const [refreshScenesList, { data, error, isLoading }] = useLazyGetAllScenesQuery();
@@ -20,7 +20,7 @@ const App: React.FC = () => {
         dispatch(initScenesList(data?.data ?? []));
     }, [isLoading, data, error]);
 
-    const handleAddScene = useCallback(() => navigation.navigate('AddSceneForm/AddSceneForm', {}), [])
+    const handleAddScene = useCallback(() => navigation.navigate('scene-form', {}), [])
 
     return (
         <View style={styles.view}>
@@ -94,4 +94,4 @@ const styles = StyleSheet.create({
     },
 });
 
-export default App;
+export default ScenesBrowser;

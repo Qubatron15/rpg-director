@@ -2,7 +2,7 @@ import { ProgressBar } from "react-native-paper";
 import React from 'react';
 import { View, StyleSheet } from 'react-native';
 import { useSelector } from "react-redux";
-import { selectIsGlobalLoading } from "./store/slices/apiSlice";
+import { selectIsGlobalLoading } from "../store/scenesApi";
 
 const LoaderIndicator: React.FC = () => {
     const isLoading = useSelector(selectIsGlobalLoading);
