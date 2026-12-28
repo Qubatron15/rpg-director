@@ -19,7 +19,7 @@ Outcome: thin routes, one folder per feature, a clear dependency direction, and 
 |---|---|---|
 | 1 | Entry docs: `CLAUDE.md`, `product.md`, README | done |
 | 2 | Remove dead code | done |
-| 3 | Move `app/` to `src/app/` | todo |
+| 3 | Move `app/` to `src/app/` | done |
 | 4 | Extract shared types, backend, store setup | todo |
 | 5 | Extract the audio feature | todo |
 | 6 | Extract the scenes feature, thin routes | todo |
