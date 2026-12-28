@@ -2,10 +2,9 @@ import React, { useCallback, useState } from "react";
 import { StyleSheet } from "react-native";
 import { IconButton, MD3Colors, Modal, Portal, Surface, Text } from "react-native-paper";
 import ModalPlaylist from "../ModalPlaylist/ModalPlaylist";
-import { Audio, Video } from 'expo-av';
 import { useDispatch, useSelector } from "react-redux";
 import { RootState } from "@/app/store/store";
-import { pauseAudio, playAudio, stopAudio } from "@/app/store/slices/audioSlice";
+import { pauseAudio, playAudio } from "@/app/store/slices/audioSlice";
 import * as audioService from "../audio-service";
 
 const BottomPlayer: React.FC = () => {
@@ -25,11 +24,6 @@ const BottomPlayer: React.FC = () => {
   const handlePause = async () => {
     dispatch(pauseAudio());
     await audioService.pauseSound();
-  };
-
-  const handleStop = async () => {
-    dispatch(stopAudio());
-    await audioService.stopSound();
   };
 
   return (

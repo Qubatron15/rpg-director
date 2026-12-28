@@ -1,5 +1,4 @@
 import { ScrollView, StyleSheet, View } from 'react-native';
-import { List } from 'react-native-paper';
 import { useSelector } from 'react-redux';
 import { getAllScenes, SceneData } from '../store/slices/scenesListSlice';
 import ScenesListItem from './ScenesListItem';

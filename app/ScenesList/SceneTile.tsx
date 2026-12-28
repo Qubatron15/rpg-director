@@ -1,8 +1,7 @@
-import React, { Component } from "react";
+import React from "react";
 import { SceneData } from "../store/slices/scenesListSlice";
-import { connect } from "react-redux";
-import { Chip, MD3Colors, Surface, Text } from "react-native-paper";
-import { StyleSheet, View, Image } from 'react-native';
+import { MD3Colors, Surface, Text } from "react-native-paper";
+import { StyleSheet, Image } from 'react-native';
 
 
 interface SceneTileProps {

@@ -1,5 +1,5 @@
 import React, { useCallback, useState } from "react";
-import { Menu, ProgressBar, Text } from "react-native-paper";
+import { Menu } from "react-native-paper";
 import { useDispatch } from "react-redux";
 import { deleteScene, SceneData } from "../store/slices/scenesListSlice";
 import SceneTile from "./SceneTile";
@@ -46,8 +46,6 @@ const ScenesListItem: React.FC<ScenesListItemProps> = ({ sceneData, viewMode }: 
             console.error("Failed to delete scene:", error);
         }
     }, []);
-
-    // style={styles.tile}
 
     return (
         <View

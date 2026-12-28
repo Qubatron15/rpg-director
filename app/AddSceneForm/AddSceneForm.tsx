@@ -35,7 +35,6 @@ const AddSceneForm: React.FC = () => {
 
   const [requestAddNewScene, addSceneQuery] = useAddNewSceneMutation();
   const [requestUpdateScene, updateSceneQuery] = useUpdateSceneMutation();
-  // const [requestAddNewScene, { isLoading }] = selectedSceneData ? useUpdateSceneMutation() : useAddNewSceneMutation();
 
   // rendering the first loaded image
   useEffect(() => {
@@ -156,12 +155,9 @@ const AddSceneForm: React.FC = () => {
           image: formSceneData.image,
           checklist: formSceneData.checklist
         }).unwrap();
-
-        // dispatch(addScene(result.data));
       }
 
-      // const { data, error, isLoading } = useGetAllScenesQuery(''); // TODO - add error handling here
-      // useEffect(() => { dispatch(initScenesList(data?.data ?? [])); }, [isLoading]);
+      // TODO - add error handling here
 
       setFormValues({
         sceneName: '',

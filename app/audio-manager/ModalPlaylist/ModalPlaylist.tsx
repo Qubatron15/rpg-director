@@ -1,10 +1,9 @@
 import React, { useCallback, useState } from 'react';
 import { View, StyleSheet, ScrollView } from 'react-native';
 import { Button, List, MD3Colors, Text } from 'react-native-paper';
-import PlaylistItem from './PlaylistItem';
 import { useDispatch, useSelector } from 'react-redux';
 import { RootState } from '@/app/store/store';
-import { pauseAudio, playAudio, stopAudio } from '@/app/store/slices/audioSlice';
+import { pauseAudio, playAudio } from '@/app/store/slices/audioSlice';
 import * as audioService from '../audio-service';
 import { getAllScenes, SceneData } from '@/app/store/slices/scenesListSlice';
 
@@ -41,11 +40,6 @@ const ModalPlaylist: React.FC = () => {
     const handlePause = useCallback(async () => {
         dispatch(pauseAudio());
         await audioService.pauseSound();
-    }, []);
-
-    const handleStop = useCallback(async () => {
-        dispatch(stopAudio());
-        await audioService.stopSound();
     }, []);
 
     return (
@@ -98,13 +92,6 @@ const styles = StyleSheet.create({
         width: '100%',
         textAlign: 'center'
     },
-    // listItemButton: {
-    //     width: '100%',
-    //     // textAlign: 'left'
-    //     // display: 'flex',
-    //     // flexDirection: 'row',
-    //     // justifyContent: 'space-between'
-    // }
 })
 
 export default ModalPlaylist;

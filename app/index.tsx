@@ -6,7 +6,6 @@ import { initScenesList } from './store/slices/scenesListSlice';
 import { useGetAllScenesQuery } from './store/slices/apiSlice';
 import { View, StyleSheet } from 'react-native';
 import LoaderIndicator from './LoaderIndicator';
-import BottomPlayer from './audio-manager/BottomPlayer/BottomPlayer';
 
 const Index = () => {
   const dispatch = useDispatch();

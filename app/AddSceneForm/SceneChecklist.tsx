@@ -1,7 +1,7 @@
-import React, { useCallback, useEffect, useState } from 'react';
+import React, { useCallback, useState } from 'react';
 import { SceneChecklistItemData } from '../store/slices/scenesListSlice';
-import { View, StyleSheet, Touchable, Pressable } from 'react-native';
-import { Checkbox, Chip, Divider, IconButton, MD3Colors, Surface, Text, TextInput } from 'react-native-paper';
+import { View, StyleSheet } from 'react-native';
+import { Chip, IconButton, MD3Colors, Text, TextInput } from 'react-native-paper';
 
 interface SceneChecklistProps {
     checklistData: SceneChecklistItemData[];

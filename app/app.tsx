@@ -5,7 +5,7 @@ import { FAB, IconButton, SegmentedButtons, Text } from 'react-native-paper';
 import ScenesList from './ScenesList/ScenesList';
 import ScenesMap from './ScenesMap/ScenesMap';
 import BottomPlayer from './audio-manager/BottomPlayer/BottomPlayer';
-import { useGetAllScenesQuery, useLazyGetAllScenesQuery } from './store/slices/apiSlice';
+import { useLazyGetAllScenesQuery } from './store/slices/apiSlice';
 import { initScenesList } from './store/slices/scenesListSlice';
 import { useDispatch } from 'react-redux';
 
