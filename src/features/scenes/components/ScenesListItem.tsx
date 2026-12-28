@@ -1,11 +1,9 @@
 import React, { useCallback, useState } from "react";
 import { Menu } from "react-native-paper";
-import { useDispatch } from "react-redux";
-import { deleteScene } from "../store/scenesListSlice";
 import { SceneData } from "@/shared/types/scene";
 import SceneTile from "./SceneTile";
 import { useNavigation } from "expo-router";
-import { useDeleteSceneMutation } from "../store/scenesApi";
+import { useDeleteScene } from "../hooks/useDeleteScene";
 import { Pressable, View, StyleSheet } from "react-native";
 
 interface ScenesListItemProps {
@@ -15,9 +13,7 @@ interface ScenesListItemProps {
 
 const ScenesListItem: React.FC<ScenesListItemProps> = ({ sceneData, viewMode }: ScenesListItemProps) => {
     const navigation = useNavigation();
-    const dispatch = useDispatch();
-
-    const [requestDeleteScene, { isLoading, isError }] = useDeleteSceneMutation();
+    const handleDeleteScene = useDeleteScene(sceneData);
 
     const [menuVisible, setMenuVisible] = useState(false);
 
@@ -37,15 +33,6 @@ const ScenesListItem: React.FC<ScenesListItemProps> = ({ sceneData, viewMode }: 
     const handleEditScene = useCallback(() => {
         setMenuVisible(false);
         navigation.navigate('scene-form', { sceneId: sceneData.id });
-    }, []);
-
-    const handleDeleteScene = useCallback(async () => {
-        try {
-            await requestDeleteScene(sceneData.id).unwrap();
-            dispatch(deleteScene(sceneData)); // TODO - use extrareducers here or sht without running it separately
-        } catch (error) {
-            console.error("Failed to delete scene:", error);
-        }
     }, []);
 
     return (

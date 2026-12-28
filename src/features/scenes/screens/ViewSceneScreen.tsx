@@ -1,63 +1,30 @@
-import React, { useCallback, useEffect, useRef, useState } from "react";
+import React, { useEffect } from "react";
 import { View, StyleSheet, Image, ScrollView } from "react-native";
 import { Chip, Divider, FAB, MD3Colors, Surface, Text } from "react-native-paper";
-import { useFocusEffect, useNavigation, useRoute } from "@react-navigation/native";
+import { useNavigation, useRoute } from "@react-navigation/native";
 import { useSelector } from "react-redux";
 import type { RootState } from "@/store/store";
 import { getSceneById } from "../store/scenesListSlice";
 import { SceneChecklistItemData } from "@/shared/types/scene";
 import LoaderIndicator from "../components/LoaderIndicator";
 import BottomPlayer from "@/features/audio/components/BottomPlayer";
-import { useUpdateSceneMutation } from "../store/scenesApi";
+import { useSceneChecklist } from "../hooks/useSceneChecklist";
 
 const ViewSceneScreen: React.FC = () => {
   const navigation = useNavigation();
   const route = useRoute();
   const sceneId = (route.params as { sceneId: string }).sceneId;
   const selectedSceneData = useSelector((state: RootState) => getSceneById(state, sceneId));
-  const [sceneChecklist, setSceneChecklist] = useState<SceneChecklistItemData[]>([])
-  const [checklistChanged, setChecklistChanged] = useState<boolean>(false);
-  const checklistChangedRef = useRef(checklistChanged);
-  const [requestUpdateScene, updateSceneQuery] = useUpdateSceneMutation();
-
 
   useEffect(() => {
     if (!selectedSceneData) {
       navigation.navigate("index"); // TODO - here we can consider fetching only one scene from DB if it's missing
     } else {
       navigation.setOptions({ title: selectedSceneData.name });
-      setSceneChecklist([...(selectedSceneData.checklist?.map(item => ({ name: item.name, checked: item.checked })) ?? [])])
     }
   }, [selectedSceneData, navigation]);
 
-  /**
-   * Update scene items list (if changed) when leaving the screen.
-   */
-  useFocusEffect(
-    useCallback(() => {
-      // Screen is focused
-      return () => {
-        // Screen is unfocused
-        if (!selectedSceneData || !checklistChanged) return;
-
-        try {
-          requestUpdateScene({
-            ...selectedSceneData,
-            checklist: sceneChecklist
-          });
-        } catch (error) {
-          console.error("Failed to update scene checklist:", error);
-        }
-      };
-    }, [checklistChanged])
-  );
-
-  const handleItemSelectionChange = (index: number) => {
-    setChecklistChanged(true);
-    const updatdChecklist = [...sceneChecklist];
-    updatdChecklist[index].checked = !sceneChecklist[index].checked
-    setSceneChecklist(updatdChecklist);
-  }
+  const { sceneChecklist, toggleItem } = useSceneChecklist(selectedSceneData);
 
   const handleEditScene = () => {
     navigation.navigate('scene-form', { sceneId: selectedSceneData.id });
@@ -98,7 +65,7 @@ const ViewSceneScreen: React.FC = () => {
                   selected={itemData.checked}
                   showSelectedOverlay={true}
                   showSelectedCheck={true}
-                  onPress={() => handleItemSelectionChange(index)}>
+                  onPress={() => toggleItem(index)}>
                   {itemData.name}
                 </Chip>
               )

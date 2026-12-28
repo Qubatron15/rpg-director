@@ -24,7 +24,7 @@ Outcome: thin routes, one folder per feature, a clear dependency direction, and 
 | 5 | Extract the audio feature | done |
 | 6 | Extract the scenes feature, thin routes | done |
 | 7 | Audio hook | done |
-| 8 | Scene list and scene view hooks | todo |
+| 8 | Scene list and scene view hooks | done |
 | 9 | Scene form hook | todo |
 | 10 | Color tokens and `design.md` | todo |
 | 11 | `architecture.md` and `decisions.md` | todo |
