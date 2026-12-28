@@ -3,8 +3,8 @@ import { View, StyleSheet, ScrollView } from 'react-native';
 import { Button, List, MD3Colors, Text } from 'react-native-paper';
 import { useDispatch, useSelector } from 'react-redux';
 import type { RootState } from '@/store/store';
-import { pauseAudio, playAudio } from '@/app/store/slices/audioSlice';
-import * as audioService from '../audio-service';
+import { pauseAudio, playAudio } from '../store/audioSlice';
+import * as audioService from '../services/audio-service';
 import { getAllScenes } from '@/app/store/slices/scenesListSlice';
 import { SceneData } from '@/shared/types/scene';
 

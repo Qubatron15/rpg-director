@@ -7,7 +7,7 @@ import type { RootState } from "@/store/store";
 import { getSceneById } from "../store/slices/scenesListSlice";
 import { SceneChecklistItemData } from "@/shared/types/scene";
 import LoaderIndicator from "../LoaderIndicator";
-import BottomPlayer from "../audio-manager/BottomPlayer/BottomPlayer";
+import BottomPlayer from "@/features/audio/components/BottomPlayer";
 import { useUpdateSceneMutation } from "../store/slices/apiSlice";
 
 const ViewScene: React.FC = () => {

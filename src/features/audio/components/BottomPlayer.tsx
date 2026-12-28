@@ -1,11 +1,11 @@
 import React, { useCallback, useState } from "react";
 import { StyleSheet } from "react-native";
 import { IconButton, MD3Colors, Modal, Portal, Surface, Text } from "react-native-paper";
-import ModalPlaylist from "../ModalPlaylist/ModalPlaylist";
+import ModalPlaylist from "./ModalPlaylist";
 import { useDispatch, useSelector } from "react-redux";
 import type { RootState } from "@/store/store";
-import { pauseAudio, playAudio } from "@/app/store/slices/audioSlice";
-import * as audioService from "../audio-service";
+import { pauseAudio, playAudio } from "../store/audioSlice";
+import * as audioService from "../services/audio-service";
 
 const BottomPlayer: React.FC = () => {
   const dispatch = useDispatch();
