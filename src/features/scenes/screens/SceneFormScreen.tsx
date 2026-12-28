@@ -1,68 +1,32 @@
-import React, { useState, useCallback, useEffect } from 'react';
-import { View, StyleSheet, Alert, Image, ScrollView } from 'react-native';
+import React, { useState, useCallback } from 'react';
+import { View, StyleSheet, Image, ScrollView } from 'react-native';
 import { Button, HelperText, TextInput, Text, IconButton, MD3Colors, Menu, Surface, Divider } from 'react-native-paper';
-import { useDispatch, useSelector } from 'react-redux';
-import { getSceneById } from '../store/scenesListSlice';
-import { SceneChecklistItemData, SceneData } from '@/shared/types/scene';
 import { useNavigation, useRoute } from '@react-navigation/native';
-import { useAddNewSceneMutation, useUpdateSceneMutation } from '../store/scenesApi';
-import type { RootState } from '@/store/store';
 import LoaderIndicator from '../components/LoaderIndicator';
-import * as ImagePicker from 'expo-image-picker';
 import SceneChecklist from '../components/SceneChecklist';
+import { useSceneForm } from '../hooks/useSceneForm';
 
 
 const SceneFormScreen: React.FC = () => {
-  const dispatch = useDispatch();
   const navigation = useNavigation();
   const route = useRoute();
 
   const sceneId = (route.params as { sceneId: string } | undefined)?.sceneId;
-  let selectedSceneData: SceneData | undefined;
-  if (sceneId) {
-    selectedSceneData = useSelector((state: RootState[]) => getSceneById(state, sceneId));
-  }
 
-  const [formValues, setFormValues] = useState({
-    sceneName: '',
-    sceneDescription: '',
-    sceneSoundtrack: '',
-    image: '',
-    checklist: []
-  });
-  const [formDirty, setFormDirty] = useState(false);
-  const [formValid, setFormValid] = useState(false);
+  const handleSaved = useCallback(() => navigation.goBack(), [navigation]);
+  const {
+    isEditing,
+    formValues,
+    formDirty,
+    formValid,
+    handleTextChange,
+    handleChecklistItemChange,
+    pickImageFromGallery,
+    takePhoto,
+    handleFormSubmit
+  } = useSceneForm(sceneId, handleSaved);
+
   const [addImageMenuVisible, setAddImageMenuVisible] = useState(false);
-
-  const [requestAddNewScene, addSceneQuery] = useAddNewSceneMutation();
-  const [requestUpdateScene, updateSceneQuery] = useUpdateSceneMutation();
-
-  // rendering the first loaded image
-  useEffect(() => {
-    setFormValues({
-      sceneName: selectedSceneData?.name ?? '',
-      sceneDescription: selectedSceneData?.description ?? '',
-      sceneSoundtrack: selectedSceneData?.soundtrack ?? '',
-      image: selectedSceneData?.image ?? '',
-      checklist: selectedSceneData?.checklist ?? [] as any, // TODO - sth wrong with the type here
-    })
-  }, [selectedSceneData])
-
-  // setting the form validity
-  useEffect(
-    () => setFormValid(!!(formDirty && formValues.sceneName && !addSceneQuery.isLoading && !updateSceneQuery.isLoading)),
-    [formDirty, formValues, addSceneQuery, updateSceneQuery]
-  );
-
-  // checking the camera permissions
-  useEffect(() => {
-    (async () => {
-      const { status } = await ImagePicker.requestCameraPermissionsAsync();
-      if (status !== 'granted') {
-        Alert.alert("Permission Required", "Camera access is needed to take photos.");
-      }
-    })();
-  }, []);
 
   const handleOpenMenu = useCallback(() => {
     setAddImageMenuVisible(true);
@@ -72,108 +36,15 @@ const SceneFormScreen: React.FC = () => {
     setAddImageMenuVisible(false);
   }, []);
 
-  const handleTextChange = useCallback((fieldName: string, newValue: string) => {
-    setFormValues(prevState => ({
-      ...prevState,
-      [fieldName]: newValue,
-    }));
-    setFormDirty(true);
-  }, []);
-
-  const handleChecklistItemChange = (updatdChecklist: SceneChecklistItemData[]) => {
-    setFormValues(prevState => ({
-      ...prevState,
-      checklist: [...updatdChecklist] as any,
-    }));
-    setFormDirty(true);
-  }
-
-  const handleAddImageFromGallery = useCallback(async () => {
+  const handleAddImageFromGallery = () => {
     handleCloseMenu();
-
-    let result = await ImagePicker.launchImageLibraryAsync({
-      mediaTypes: ['images', 'livePhotos'],
-      allowsEditing: false,
-      quality: 0.3,
-      base64: true
-    });
-
-    if (result.canceled) return;
-
-    setFormValues(prevState => ({
-      ...prevState,
-      image: `data:image/jpeg;base64,${result.assets[0].base64}`
-    }));
-    setFormDirty(true);
-  }, []);
-
-  const handleTakePhoto = async () => {
-    handleCloseMenu();
-
-    const result = await ImagePicker.launchCameraAsync({
-      allowsEditing: false,
-      quality: 0.3,
-      base64: true,
-    } as any);
-
-    if (result.canceled) return;
-
-    setFormValues(prevState => ({
-      ...prevState,
-      image: `data:image/jpeg;base64,${result.assets[0].base64}`
-    }));
-    setFormDirty(true);
+    pickImageFromGallery();
   };
 
-  const handleFormSubmit = useCallback(async () => {
-    const formSceneData = {
-      id: selectedSceneData?.id,
-      name: formValues.sceneName,
-      description: formValues.sceneDescription,
-      soundtrack: formValues.sceneSoundtrack,
-      image: formValues.image,
-      checklist: formValues.checklist
-    };
-    console.log(formSceneData);
-
-    try {
-      let result;
-
-      if (selectedSceneData) {
-        result = await requestUpdateScene({
-          id: selectedSceneData.id,
-          name: formSceneData.name,
-          description: formSceneData.description,
-          soundtrack: formSceneData.soundtrack,
-          image: formSceneData.image,
-          checklist: formSceneData.checklist
-        })
-      } else {
-        result = await requestAddNewScene({
-          name: formSceneData.name,
-          description: formSceneData.description,
-          soundtrack: formSceneData.soundtrack,
-          image: formSceneData.image,
-          checklist: formSceneData.checklist
-        }).unwrap();
-      }
-
-      // TODO - add error handling here
-
-      setFormValues({
-        sceneName: '',
-        sceneDescription: '',
-        sceneSoundtrack: '',
-        image: '',
-        checklist: []
-      });
-      setFormDirty(false);
-      navigation.goBack();
-
-    } catch (error) {
-      console.error("Failed to add/update scene:", error);
-    }
-  }, [formValues, dispatch, navigation]);
+  const handleTakePhoto = () => {
+    handleCloseMenu();
+    takePhoto();
+  };
 
   return (
     <ScrollView style={styles.container}>
@@ -214,7 +85,7 @@ const SceneFormScreen: React.FC = () => {
           style={styles.sceneTitle}
           variant="headlineMedium"
           numberOfLines={2}>
-          {`${selectedSceneData ? 'Editing' : 'Adding'}:\n"${formValues.sceneName || 'new scene'}"`}
+          {`${isEditing ? 'Editing' : 'Adding'}:\n"${formValues.sceneName || 'new scene'}"`}
         </Text>
       </Surface>
 
@@ -261,7 +132,7 @@ const SceneFormScreen: React.FC = () => {
           disabled={!formValid}
           onPress={handleFormSubmit}
         >
-          {selectedSceneData ? 'Update' : 'Add'}
+          {isEditing ? 'Update' : 'Add'}
         </Button>
       </View>
     </ScrollView>
