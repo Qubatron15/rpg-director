@@ -1,0 +1,37 @@
+# RPG Director
+
+A mobile and web app that helps a tabletop RPG game master prepare and run scenes: image, description, checklist and soundtrack.
+
+Stack: Expo with Expo Router, React Native, TypeScript, Redux Toolkit (with RTK Query), React Native Paper, expo-av. Versions are in `package.json`.
+
+## Commands
+
+- `npm install`: install dependencies
+- `npm start`: start the dev server and choose a platform
+- `npm run web`, `npm run android`, `npm run ios`: start for one platform. Web runs on port 8081.
+- `npx tsc --noEmit`: type check. It reports 7 known errors (navigation and state typing). Add no new ones, and don't hide them with casts or `@ts-ignore`.
+
+There are no tests. Don't run `npm run lint`: ESLint is not installed, and the command would add it.
+
+## Key facts
+
+- The backend is a mock in `app/backend/`. It keeps data in memory, so restarting the app or reloading the page resets it to the seed scenes.
+- Route files live in `app/`, and Expo Router treats every file there as a route. For now that folder also holds components, the store and the backend; the refactor moves them out.
+- `app/backend/seed-images.ts` holds about 34 KB of base64. Don't read it.
+
+## Docs
+
+Read only what your task needs:
+
+- What the app does, what is planned and what is out of scope: `docs/product.md`
+- Any refactor work: `docs/refactor-plan.md`
+
+## Maintaining the docs
+
+- Before a larger feature, write a short spec and agree on it with the user.
+- Update the docs in the same commit as the code that changes them.
+- When docs and code disagree, point it out and ask which is right.
+- Record non-obvious decisions: what, why, and what was rejected.
+- Keep each fact in one place and link to it. Don't document what the code already shows.
+- Keep this file under about 100 lines. Move rules to `.claude/rules/` only if it gets too long.
+- Refer to docs by plain path. An `@` import would load the file into every session.
