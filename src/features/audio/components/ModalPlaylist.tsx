@@ -1,10 +1,8 @@
-import React, { useCallback, useState } from 'react';
+import React, { useState } from 'react';
 import { View, StyleSheet, ScrollView } from 'react-native';
 import { Button, List, MD3Colors, Text } from 'react-native-paper';
-import { useDispatch, useSelector } from 'react-redux';
-import type { RootState } from '@/store/store';
-import { pauseAudio, playAudio } from '../store/audioSlice';
-import * as audioService from '../services/audio-service';
+import { useSelector } from 'react-redux';
+import { useAudioPlayer } from '../hooks/useAudioPlayer';
 import { getAllScenes } from '@/features/scenes/store/scenesListSlice';
 import { SceneData } from '@/shared/types/scene';
 
@@ -25,23 +23,11 @@ const ModalPlaylist: React.FC = () => {
         }))
         .filter(item => item.uri);
 
-    const dispatch = useDispatch();
-    const { isPlaying, soundUri } = useSelector((state: RootState) => state.audio);
+    const { isPlaying, soundUri, play, pause } = useAudioPlayer();
 
     const [musicExpanded, setMusicExpanded] = useState(true);
 
     const handlePressMusic = () => setMusicExpanded(!musicExpanded);
-
-    const handlePlay = async (uri: string) => {
-        const resumePlay = uri === soundUri;
-        dispatch(playAudio(uri));
-        await audioService.playSound(uri, resumePlay);
-    };
-
-    const handlePause = useCallback(async () => {
-        dispatch(pauseAudio());
-        await audioService.pauseSound();
-    }, []);
 
     return (
         <View style={styles.container}>
@@ -73,7 +59,7 @@ const ModalPlaylist: React.FC = () => {
                                     mode="contained"
                                     buttonColor={MD3Colors.primary90}
                                     textColor={MD3Colors.primary0}
-                                    onPress={() => isItemPlaying ? handlePause() : handlePlay(item.uri)}>
+                                    onPress={() => isItemPlaying ? pause() : play(item.uri)}>
                                     {item.name}
                                 </Button>} />
                             )

@@ -2,29 +2,15 @@ import React, { useCallback, useState } from "react";
 import { StyleSheet } from "react-native";
 import { IconButton, MD3Colors, Modal, Portal, Surface, Text } from "react-native-paper";
 import ModalPlaylist from "./ModalPlaylist";
-import { useDispatch, useSelector } from "react-redux";
-import type { RootState } from "@/store/store";
-import { pauseAudio, playAudio } from "../store/audioSlice";
-import * as audioService from "../services/audio-service";
+import { useAudioPlayer } from "../hooks/useAudioPlayer";
 
 const BottomPlayer: React.FC = () => {
-  const dispatch = useDispatch();
-  const { isPlaying, soundUri } = useSelector((state: RootState) => state.audio);
+  const { isPlaying, soundUri, play, pause } = useAudioPlayer();
 
   const [modalVisible, setModalVisible] = useState(false);
 
   const showModal = useCallback(() => setModalVisible(true), []);
   const hideModal = useCallback(() => setModalVisible(false), []);
-
-  const handlePlay = async () => {
-    dispatch(playAudio(soundUri));
-    await audioService.playSound(soundUri, true);
-  };
-
-  const handlePause = async () => {
-    dispatch(pauseAudio());
-    await audioService.pauseSound();
-  };
 
   return (
     <Surface
@@ -55,7 +41,7 @@ const BottomPlayer: React.FC = () => {
         iconColor={MD3Colors.primary100}
         containerColor={MD3Colors.primary60}
         size={50}
-        onPress={isPlaying ? handlePause : handlePlay}
+        onPress={isPlaying ? pause : () => play(soundUri)}
       />
       <IconButton
         icon="playlist-music"

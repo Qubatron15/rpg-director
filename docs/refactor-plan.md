@@ -23,7 +23,7 @@ Outcome: thin routes, one folder per feature, a clear dependency direction, and 
 | 4 | Extract shared types, backend, store setup | done |
 | 5 | Extract the audio feature | done |
 | 6 | Extract the scenes feature, thin routes | done |
-| 7 | Audio hook | todo |
+| 7 | Audio hook | done |
 | 8 | Scene list and scene view hooks | todo |
 | 9 | Scene form hook | todo |
 | 10 | Color tokens and `design.md` | todo |
