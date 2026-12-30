@@ -1,0 +1,69 @@
+# Scenes
+
+**Status:** implemented. Planned: the map view, now only a placeholder, and the scene items in `docs/product.md`.
+
+Checked on web. Not checked on Android or iOS.
+
+## Goal
+
+The game master prepares scenes before a session, then opens them during play to see the image, the description and the checklist in one place.
+
+## Behavior
+
+**Browse**
+
+1. The app opens on the list of all scenes, in the order they were added.
+2. The switcher changes between list, tiles and map. The refresh button loads the scenes again.
+3. Pressing a scene opens it. A long press opens a menu: View, Edit, Delete, and "IDK - move?", which does nothing.
+4. Delete removes the scene at once, without confirmation.
+
+**View**
+
+1. The screen shows the image, name, description and checklist. Missing parts are left out.
+2. Pressing a checklist item ticks or unticks it. Ticks are saved when the user leaves the screen, not on each press.
+3. The pencil button opens the form.
+
+**Add and edit**
+
+1. The plus button opens an empty form; Edit opens it filled in. The fields are name, description, checklist, soundtrack URL and image.
+2. Only the name is required. The save button is active once something has changed and the name is not empty.
+3. The image comes from the gallery or the camera, and replaces the previous one. The app asks for camera permission as soon as the form opens.
+4. In the checklist, the plus button adds the typed item, a press ticks an item, the cross removes it, and a long press renames it. The check button confirms the new name; a long press on another item also confirms it.
+5. Saving returns to the previous screen. Going back without saving discards the changes, without a warning.
+
+## Edge cases
+
+Expected:
+
+- Opening the link of a scene that is not loaded, for example after a page reload, redirects to the list.
+- Without an image, the scene has a plain background.
+
+Known flaws, not fixed yet:
+
+- **Lost edits:** tick an item in the scene view, edit the scene and save. On leaving the view, the scene goes back to its state from before the edit, apart from the ticks.
+- **Overwritten typing:** after ticking an item and opening the form at once, the tick is still being saved. When it finishes, the form resets and loses what was typed.
+- Renaming a ticked item unticks it.
+- Removing an earlier item while renaming moves the rename to the next item.
+- Saving the form drops a rename that was not confirmed, and a new item that was typed but not added.
+- A name made only of spaces is accepted.
+- After a page reload, the edit form is empty and in "Adding" mode, so saving would create a new scene.
+- If updating a scene fails, the form still closes as if it was saved (from the code, not reproduced).
+- Every picked image is saved as `image/jpeg`, even a PNG. Browsers still show it.
+- In the map view, the player moves to the top of the screen.
+- On web, the browser's back button resets the switcher to the list. The arrow in the header keeps it.
+
+Missing empty and error states, and dark mode and accessibility gaps: `docs/design.md`.
+
+## Out of scope
+
+- Playing the soundtrack: `docs/specs/audio.md`
+- Saving scenes permanently: the backend is a mock, see `docs/decisions.md`
+- Everything under "Deliberately not in the app" in `docs/product.md`
+
+## Done when
+
+- The seed scenes appear after start, as a list and as tiles.
+- An added scene appears at the end of the list, and a deleted one disappears.
+- An edited name shows in the scene view and on the list.
+- Two items ticked in the scene view are still ticked after going back and opening the scene again.
+- The form cannot be saved with an empty name.

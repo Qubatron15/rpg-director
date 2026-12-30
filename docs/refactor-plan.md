@@ -28,7 +28,7 @@ Outcome: thin routes, one folder per feature, a clear dependency direction, and 
 | 9 | Scene form hook | done |
 | 10 | Color tokens and `design.md` | done |
 | 11 | `architecture.md` and `decisions.md` | done |
-| 12 | Specs for existing features | todo |
+| 12 | Specs for existing features | done |
 | 13 | Draft specs for planned features, close the refactor | todo |
 
 ## Rules for every iteration

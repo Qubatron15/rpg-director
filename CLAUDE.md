@@ -33,6 +33,7 @@ The most important ones; the rest are in `docs/architecture.md`.
 Read only what your task needs:
 
 - What the app does, what is planned and what is out of scope: `docs/product.md`
+- Changing a feature: `docs/specs/<feature>.md`, then `src/features/<feature>/`
 - Changing the UI: `docs/design.md`
 - Adding a feature or changing dependencies between folders: `docs/architecture.md`
 - Before replacing a library or pattern: `docs/decisions.md`
