@@ -14,7 +14,7 @@ import { colors } from "@/shared/theme/colors";
 const ViewSceneScreen: React.FC = () => {
   const navigation = useNavigation();
   const route = useRoute();
-  const sceneId = (route.params as { sceneId: string }).sceneId;
+  const sceneId = (route.params as { sceneId: string } | undefined)?.sceneId ?? '';
   const selectedSceneData = useSelector((state: RootState) => getSceneById(state, sceneId));
 
   useEffect(() => {

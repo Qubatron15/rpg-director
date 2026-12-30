@@ -27,8 +27,9 @@ const releasePlayer = () => {
 
 const createPlayer = (uri: string) => {
   // By default iOS closes the audio session shortly after a pause, even if the next track is
-  // already loading. Keeping it open is safe, because the session doesn't silence other apps.
-  const player = createAudioPlayer({ uri }, { keepAudioSessionActive: true });
+  // already loading. Keeping it open is safe there, because the session doesn't silence other apps.
+  // On Android it would keep the music of other apps quieter while ours is paused.
+  const player = createAudioPlayer({ uri }, { keepAudioSessionActive: Platform.OS === 'ios' });
 
   player.addListener('playbackStatusUpdate', ({ didJustFinish }) => {
     if (didJustFinish && player === audioPlayer) hasEnded = true;

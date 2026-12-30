@@ -8,7 +8,7 @@ Newest first. Each entry says what was decided, why, and what was rejected, in 2
 
 ## 2026-12-30: `expo-asset` listed in `package.json`, `query-string` not
 
-`expo-asset` is not imported in `src/`, but `expo-audio` requires it as a peer dependency. Without the entry, npm installs the newest version, which belongs to a different Expo SDK. `query-string` was a direct dependency until the upgrade to Expo SDK 54, but `expo-router` now declares it itself. Keeping it just in case was rejected: it is an extra version to maintain at each upgrade.
+`expo-asset` is not imported in `src/`, but `expo-audio` requires it as a peer dependency. Without the entry, npm installs the newest version, which belongs to a different Expo SDK. `query-string` was a direct dependency until the upgrade to Expo SDK 54, when `expo-router` started to declare it itself. Since SDK 58 nothing uses it. Keeping it just in case was rejected: it is an extra version to maintain at each upgrade.
 
 ## 2026-12-28: Code grouped by feature
 

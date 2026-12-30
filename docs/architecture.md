@@ -46,7 +46,7 @@ Put state in Redux only when more than one screen or feature needs it.
 
 ## Platform differences
 
-There are no platform-specific files, and the only `Platform` check is the audio mode in `audio-service.ts`. The same code behaves differently on web because of the libraries:
+There are no platform-specific files, and the only `Platform` checks are the audio settings in `audio-service.ts`. The same code behaves differently on web because of the libraries:
 
 - `Alert.alert` does nothing. Don't rely on it for messages the user must see.
 - Camera permission always counts as granted.
