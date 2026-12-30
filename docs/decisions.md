@@ -2,13 +2,17 @@
 
 Newest first. Each entry says what was decided, why, and what was rejected, in 2–3 sentences.
 
+## 2026-12-30: No secrets in the app, and the backend checks its own data
+
+No API key or database credential ships in the app, because anything in the bundle can be extracted. The future backend must therefore authenticate users, and it must validate scene data itself, including the soundtrack URL, because the check in `src/shared/utils/soundtrack-url.ts` can be bypassed. Rejected: sending an API key from the client, as the old Neurelo integration was written to do, and relying only on the checks in the app.
+
 ## 2026-12-30: `expo-audio` instead of `expo-av`
 
-`expo-av` is deprecated and gets no releases after SDK 54, so it would block the next Expo upgrade. The audio mode in `audio-service.ts` and the permission settings in `app.json` are there on purpose: the defaults of `expo-audio` stop the music of other apps, it asks for the right to play in the background, which the app doesn't do, and it and `expo-image-picker` ask for the microphone, which the app never uses. Rejected: staying on `expo-av`, and the `useAudioPlayer` hook from `expo-audio`, because it ties the player to one component and the music has to survive a change of screen.
+`expo-av` is deprecated and gets no releases after SDK 54, so it would block every later Expo upgrade. The audio mode in `audio-service.ts` and the permission settings in `app.json` are there on purpose: the defaults of `expo-audio` stop the music of other apps, it asks for the right to play in the background, which the app doesn't do, and it and `expo-image-picker` ask for the microphone, which the app never uses. Rejected: staying on `expo-av`, and the `useAudioPlayer` hook from `expo-audio`, because it ties the player to one component and the music has to survive a change of screen.
 
 ## 2026-12-30: `expo-asset` listed in `package.json`, `query-string` not
 
-`expo-asset` is not imported in `src/`, but `expo-audio` requires it as a peer dependency. Without the entry, npm installs the newest version, which belongs to a different Expo SDK. `query-string` was a direct dependency until the upgrade to Expo SDK 54, when `expo-router` started to declare it itself. Since SDK 58 nothing uses it. Keeping it just in case was rejected: it is an extra version to maintain at each upgrade.
+`expo-asset` is not imported in `src/`, but `expo-audio` requires it as a peer dependency. Without the entry, npm installs the newest version, which may belong to a different Expo SDK. `query-string` was a direct dependency until the upgrade to Expo SDK 54, when `expo-router` started to declare it itself. Since SDK 58 nothing uses it. Keeping it just in case was rejected: it is an extra version to maintain at each upgrade.
 
 ## 2026-12-28: Code grouped by feature
 
