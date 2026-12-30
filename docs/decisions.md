@@ -4,7 +4,7 @@ Newest first. Each entry says what was decided, why, and what was rejected, in 2
 
 ## 2026-12-30: `expo-audio` instead of `expo-av`
 
-`expo-av` is deprecated and gets no releases after SDK 54, so it would block the next Expo upgrade. The audio mode in `audio-service.ts` and the permission settings in `app.json` are there on purpose: the defaults of `expo-audio` stop the music of other apps, and it and `expo-image-picker` ask for the microphone, which the app never uses. Rejected: staying on `expo-av`, and the `useAudioPlayer` hook from `expo-audio`, because it ties the player to one component and the music has to survive a change of screen.
+`expo-av` is deprecated and gets no releases after SDK 54, so it would block the next Expo upgrade. The audio mode in `audio-service.ts` and the permission settings in `app.json` are there on purpose: the defaults of `expo-audio` stop the music of other apps, it asks for the right to play in the background, which the app doesn't do, and it and `expo-image-picker` ask for the microphone, which the app never uses. Rejected: staying on `expo-av`, and the `useAudioPlayer` hook from `expo-audio`, because it ties the player to one component and the music has to survive a change of screen.
 
 ## 2026-12-30: `expo-asset` listed in `package.json`, `query-string` not
 

@@ -39,7 +39,7 @@ Known flaws, not fixed yet:
 
 - **Track end:** when a track ends, the player still shows it as playing. The next press only changes the icon, and the one after that plays the track from the start.
 - **Broken URL:** the player shows the track as playing, but there is no sound and no message. Pressing the same track again does not retry loading it. Choosing another track works.
-- **Android, not checked on a device:** `expo-audio` doesn't pause the music when headphones are unplugged, so it goes on through the speaker. A track that is still loading when the app goes to the background may start playing there. After a broken URL, music from other apps may stay quieter until another track is paused or the app goes to the background.
+- **Android, not checked on a device:** `expo-audio` doesn't pause the music when headphones are unplugged, so it goes on through the speaker. A track that is still loading when the app goes to the background may start playing there. After a broken URL, music from other apps may stay quieter until another track is paused or the app goes to the background. Headphone and Bluetooth buttons may pause or resume the music without the player showing it.
 - Scenes with the same soundtrack URL are treated as one track, so all of them show as playing.
 - Deleting the scene whose soundtrack is playing does not stop the music. The track disappears from the playlist, and only the bar can pause it.
 

@@ -17,7 +17,7 @@ const releasePlayer = () => {
   if (!audioPlayer) return;
 
   // On Android and iOS `remove` does not stop the sound, and `release` frees the player at once.
-  // On web `release` does nothing, and `remove` unloads the audio.
+  // On web both unload the audio, and doing it twice is harmless.
   audioPlayer.pause();
   audioPlayer.remove();
   audioPlayer.release();
