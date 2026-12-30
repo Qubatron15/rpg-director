@@ -30,15 +30,16 @@ Only `http://` and `https://` URLs are played. Pressing a track with any other U
 
 Expected:
 
-- Only one track plays at a time, except for the flaw below.
+- Only one track plays at a time, also when a second one is pressed before the first has loaded.
 - Music keeps playing when the user moves between screens. Opening a scene does not start its soundtrack.
+- On Android and iOS the music pauses when the app goes to the background and resumes when it comes back. On iOS the silent switch mutes it. Music from other apps keeps playing, more quietly on Android. This follows from the code and was not checked on a device.
 - Android and iOS release builds block plain `http://` by default, so such soundtracks may play only on web and in development.
 
 Known flaws, not fixed yet:
 
-- **Two tracks at once:** pressing a second track before the first one has loaded plays both. The player controls only one of them, and the other cannot be stopped from the app.
 - **Track end:** when a track ends, the player still shows it as playing. The next press only changes the icon, and the one after that plays the track from the start.
 - **Broken URL:** the player shows the track as playing, but there is no sound and no message. Pressing the same track again does not retry loading it. Choosing another track works.
+- **Android, not checked on a device:** `expo-audio` doesn't pause the music when headphones are unplugged, so it goes on through the speaker. A track that is still loading when the app goes to the background may start playing there. After a broken URL, music from other apps may stay quieter until another track is paused or the app goes to the background.
 - Scenes with the same soundtrack URL are treated as one track, so all of them show as playing.
 - Deleting the scene whose soundtrack is playing does not stop the music. The track disappears from the playlist, and only the bar can pause it.
 

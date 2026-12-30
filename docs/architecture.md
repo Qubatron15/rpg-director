@@ -33,7 +33,7 @@ Agree on any new import between features with the user, and add it to rule 3.
 **Audio:** component → `useAudioPlayer` → `audioSlice` and `audio-service.ts`.
 
 - The slice holds what the UI shows: the current URL and whether it is playing. The hook updates it first, then calls the service.
-- The service holds the `expo-av` sound object in a module-level variable, so only one sound can be loaded at a time.
+- The service holds the `expo-audio` player in a module-level variable and releases it before creating the next one, so only one track can be loaded at a time.
 
 ## State
 
@@ -46,7 +46,7 @@ Put state in Redux only when more than one screen or feature needs it.
 
 ## Platform differences
 
-There are no platform-specific files or `Platform` checks. The same code behaves differently on web because of the libraries:
+There are no platform-specific files, and the only `Platform` check is the audio mode in `audio-service.ts`. The same code behaves differently on web because of the libraries:
 
 - `Alert.alert` does nothing. Don't rely on it for messages the user must see.
 - Camera permission always counts as granted.

@@ -2,9 +2,13 @@
 
 Newest first. Each entry says what was decided, why, and what was rejected, in 2–3 sentences.
 
-## 2026-12-30: `expo-asset` and `query-string` not listed in `package.json`
+## 2026-12-30: `expo-audio` instead of `expo-av`
 
-Both were direct dependencies until the upgrade to Expo SDK 54 and are no longer needed. `expo-router` now declares `query-string` itself. `expo-font` and `expo-av` still import `expo-asset` without declaring it, but Metro in SDK 54 looks up such packages through `expo`, so the builds pass even when npm installs `expo-asset` under `expo`. Keeping them just in case was rejected: they are extra versions to maintain at each upgrade.
+`expo-av` is deprecated and gets no releases after SDK 54, so it would block the next Expo upgrade. The audio mode in `audio-service.ts` and the permission settings in `app.json` are there on purpose: the defaults of `expo-audio` stop the music of other apps, and it and `expo-image-picker` ask for the microphone, which the app never uses. Rejected: staying on `expo-av`, and the `useAudioPlayer` hook from `expo-audio`, because it ties the player to one component and the music has to survive a change of screen.
+
+## 2026-12-30: `expo-asset` listed in `package.json`, `query-string` not
+
+`expo-asset` is not imported in `src/`, but `expo-audio` requires it as a peer dependency. Without the entry, npm installs the newest version, which belongs to a different Expo SDK. `query-string` was a direct dependency until the upgrade to Expo SDK 54, but `expo-router` now declares it itself. Keeping it just in case was rejected: it is an extra version to maintain at each upgrade.
 
 ## 2026-12-28: Code grouped by feature
 
