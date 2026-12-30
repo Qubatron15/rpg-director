@@ -19,12 +19,23 @@ There are no tests. Don't run `npm run lint`: ESLint is not installed, and the c
 - Route files live in `src/app/`, and Expo Router treats every file there as a route. Keep them thin: screens, components and store slices live in `src/features/<feature>/`.
 - `src/services/backend/seed-images.ts` holds about 34 KB of base64. Don't read it.
 
+## Dependency rules
+
+The most important ones; the rest are in `docs/architecture.md`.
+
+- Imports go one way: `app` → `features` → `services` → `shared`.
+- Features import only types from `src/store/store.ts`.
+- `scenes` may import only `BottomPlayer` from `audio`; `audio` may import only from `scenes/store`. No other imports between features.
+- Components and screens call services and dispatch only through hooks.
+
 ## Docs
 
 Read only what your task needs:
 
 - What the app does, what is planned and what is out of scope: `docs/product.md`
 - Changing the UI: `docs/design.md`
+- Adding a feature or changing dependencies between folders: `docs/architecture.md`
+- Before replacing a library or pattern: `docs/decisions.md`
 - Any refactor work: `docs/refactor-plan.md`
 
 ## Maintaining the docs
@@ -32,7 +43,7 @@ Read only what your task needs:
 - Before a larger feature, write a short spec and agree on it with the user.
 - Update the docs in the same commit as the code that changes them.
 - When docs and code disagree, point it out and ask which is right.
-- Record non-obvious decisions: what, why, and what was rejected.
+- Record non-obvious decisions in `docs/decisions.md`: what, why, and what was rejected.
 - Keep each fact in one place and link to it. Don't document what the code already shows.
 - Keep this file under about 100 lines. Move rules to `.claude/rules/` only if it gets too long.
 - Refer to docs by plain path. An `@` import would load the file into every session.
