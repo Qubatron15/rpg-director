@@ -28,11 +28,12 @@ The game master plays the soundtrack of any scene during a session, without leav
 
 Expected:
 
-- Only one track plays at a time.
+- Only one track plays at a time, except for the flaw below.
 - Music keeps playing when the user moves between screens. Opening a scene does not start its soundtrack.
 
 Known flaws, not fixed yet:
 
+- **Two tracks at once:** pressing a second track before the first one has loaded plays both. The player controls only one of them, and the other cannot be stopped from the app.
 - **Track end:** when a track ends, the player still shows it as playing. The next press only changes the icon, and the one after that plays the track from the start.
 - **Broken URL:** the player shows the track as playing, but there is no sound and no message. Pressing the same track again does not retry loading it. Choosing another track works.
 - Scenes with the same soundtrack URL are treated as one track, so all of them show as playing.
