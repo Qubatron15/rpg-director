@@ -2,9 +2,9 @@
 
 Newest first. Each entry says what was decided, why, and what was rejected, in 2–3 sentences.
 
-## 2026-12-30: `expo-asset` and `query-string` as direct dependencies
+## 2026-12-30: `expo-asset` and `query-string` not listed in `package.json`
 
-Both are listed in `package.json` although nothing in `src/` imports them, because the builds fail without them: `expo-font` and `expo-av` import `expo-asset`, and `expo-router` imports `query-string`, without declaring them. Relying on npm to place them at the top level of `node_modules` was rejected: without the direct dependency, an `npm update` moves `expo-asset` under `expo`, where the others can't find it. Last checked on Expo SDK 53; check again at each Expo SDK upgrade.
+Both were direct dependencies until the upgrade to Expo SDK 54 and are no longer needed. `expo-router` now declares `query-string` itself. `expo-font` and `expo-av` still import `expo-asset` without declaring it, but Metro in SDK 54 looks up such packages through `expo`, so the builds pass even when npm installs `expo-asset` under `expo`. Keeping them just in case was rejected: they are extra versions to maintain at each upgrade.
 
 ## 2026-12-28: Code grouped by feature
 

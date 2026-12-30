@@ -81,7 +81,9 @@ export const useSceneForm = (sceneId: string | undefined, onSaved: () => void) =
       mediaTypes: ['images', 'livePhotos'],
       allowsEditing: false,
       quality: 0.3,
-      base64: true
+      base64: true,
+      // iOS: the default returns the original file (often HEIC) and ignores quality
+      preferredAssetRepresentationMode: ImagePicker.UIImagePickerPreferredAssetRepresentationMode.Automatic
     });
 
     if (result.canceled) return;
