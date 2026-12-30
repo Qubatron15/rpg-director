@@ -20,7 +20,7 @@
 
 ## Planned
 
-Smaller items come first, then the larger features.
+Smaller items come first, then the larger features. Each larger feature has a draft spec with open questions.
 
 ### 1. Smaller items
 
@@ -39,14 +39,14 @@ In no particular order:
 
 ### 2. Larger features, high priority
 
-- **Sound effects:** a separate library for additional sounds, with its own form to add them (not soundtracks).
-- **Scene activation:** activate a whole scene at once.
+- **Sound effects:** a separate library for additional sounds, with its own form to add them (not soundtracks). Draft: `docs/specs/sound-effects.md`
+- **Scene activation:** activate a whole scene at once. Draft: `docs/specs/scene-activation.md`
 
 ### 3. Larger features, later
 
-- **Scenes map:** a map view, with a map position saved for each scene.
-- **Session PIN:** a PIN code, so that several sessions can be saved.
-- **Local music:** add music files from the phone's storage.
+- **Scenes map:** a map view, with a map position saved for each scene. Draft: `docs/specs/scenes-map.md`
+- **Session PIN:** a PIN code, so that several sessions can be saved. Draft: `docs/specs/session-pin.md`
+- **Local music:** add music files from the phone's storage. Draft: `docs/specs/local-music.md`
 
 ## Deliberately not in the app
 

@@ -37,11 +37,14 @@ Read only what your task needs:
 - Changing the UI: `docs/design.md`
 - Adding a feature or changing dependencies between folders: `docs/architecture.md`
 - Before replacing a library or pattern: `docs/decisions.md`
-- Any refactor work: `docs/refactor-plan.md`
+- Building a planned feature: its draft in `docs/specs/`, linked from `docs/product.md`. The draft names the feature folders it builds on.
+
+Don't read unrelated features unless the change affects them.
 
 ## Maintaining the docs
 
 - Before a larger feature, write a short spec and agree on it with the user.
+- A spec with status `planned` must have its TODOs resolved with the user before implementation.
 - Update the docs in the same commit as the code that changes them.
 - When docs and code disagree, point it out and ask which is right.
 - Record non-obvious decisions in `docs/decisions.md`: what, why, and what was rejected.

@@ -1,6 +1,6 @@
 # Scenes
 
-**Status:** implemented. Planned: the map view, now only a placeholder, and the scene items in `docs/product.md`.
+**Status:** implemented. Planned: the map view, now only a placeholder (`docs/specs/scenes-map.md`), and the scene items in `docs/product.md`.
 
 Checked on web. Not checked on Android or iOS.
 
