@@ -1,10 +1,11 @@
 import React, { useState, useCallback } from 'react';
 import { View, StyleSheet, Image, ScrollView } from 'react-native';
-import { Button, HelperText, TextInput, Text, IconButton, MD3Colors, Menu, Surface, Divider } from 'react-native-paper';
+import { Button, HelperText, TextInput, Text, IconButton, Menu, Surface, Divider } from 'react-native-paper';
 import { useNavigation, useRoute } from '@react-navigation/native';
 import LoaderIndicator from '../components/LoaderIndicator';
 import SceneChecklist from '../components/SceneChecklist';
 import { useSceneForm } from '../hooks/useSceneForm';
+import { colors } from '@/shared/theme/colors';
 
 
 const SceneFormScreen: React.FC = () => {
@@ -61,8 +62,8 @@ const SceneFormScreen: React.FC = () => {
           anchor={
             <IconButton
               icon="plus"
-              iconColor={MD3Colors.primary100}
-              containerColor="rgba(0, 0, 0, .6)"
+              iconColor={colors.onOverlay}
+              containerColor={colors.overlay}
               style={styles.addImageButton}
               size={50}
               onPress={handleOpenMenu}
@@ -169,8 +170,8 @@ const styles = StyleSheet.create({
     margin: 20
   },
   sceneTitle: {
-    color: MD3Colors.primary100,
-    backgroundColor: 'rgba(0, 0, 0, .6)',
+    color: colors.onOverlay,
+    backgroundColor: colors.overlay,
     padding: 10,
     zIndex: 50,
     width: '100%'

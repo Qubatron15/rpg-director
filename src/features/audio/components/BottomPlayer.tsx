@@ -1,8 +1,9 @@
 import React, { useCallback, useState } from "react";
 import { StyleSheet } from "react-native";
-import { IconButton, MD3Colors, Modal, Portal, Surface, Text } from "react-native-paper";
+import { IconButton, Modal, Portal, Surface, Text } from "react-native-paper";
 import ModalPlaylist from "./ModalPlaylist";
 import { useAudioPlayer } from "../hooks/useAudioPlayer";
+import { colors } from "@/shared/theme/colors";
 
 const BottomPlayer: React.FC = () => {
   const { isPlaying, soundUri, play, pause } = useAudioPlayer();
@@ -22,32 +23,32 @@ const BottomPlayer: React.FC = () => {
       <IconButton
         icon="volume-minus"
         mode='contained'
-        iconColor={MD3Colors.primary0}
-        containerColor={MD3Colors.primary90}
+        iconColor={colors.onControl}
+        containerColor={colors.controlBackground}
         size={35}
         onPress={() => console.log('Pressed')}
       />
       <IconButton
         icon="volume-plus"
         mode='contained'
-        iconColor={MD3Colors.primary0}
-        containerColor={MD3Colors.primary90}
+        iconColor={colors.onControl}
+        containerColor={colors.controlBackground}
         size={35}
         onPress={() => console.log('Pressed')}
       />
       <IconButton
         icon={isPlaying ? 'pause' : 'play'}
         mode='contained'
-        iconColor={MD3Colors.primary100}
-        containerColor={MD3Colors.primary60}
+        iconColor={colors.onMainControl}
+        containerColor={colors.mainControlBackground}
         size={50}
         onPress={isPlaying ? pause : () => play(soundUri)}
       />
       <IconButton
         icon="playlist-music"
         mode='contained'
-        iconColor={MD3Colors.primary0}
-        containerColor={MD3Colors.primary90}
+        iconColor={colors.onControl}
+        containerColor={colors.controlBackground}
         size={45}
         onPress={showModal}
       />
@@ -80,7 +81,7 @@ const styles = StyleSheet.create({
   },
   modalContainer: {
     height: '80%',
-    backgroundColor: 'white',
+    backgroundColor: colors.modalBackground,
     padding: 20,
     margin: 20
   }

@@ -1,6 +1,6 @@
 import React, { useEffect } from "react";
 import { View, StyleSheet, Image, ScrollView } from "react-native";
-import { Chip, Divider, FAB, MD3Colors, Surface, Text } from "react-native-paper";
+import { Chip, Divider, FAB, Surface, Text } from "react-native-paper";
 import { useNavigation, useRoute } from "@react-navigation/native";
 import { useSelector } from "react-redux";
 import type { RootState } from "@/store/store";
@@ -9,6 +9,7 @@ import { SceneChecklistItemData } from "@/shared/types/scene";
 import LoaderIndicator from "../components/LoaderIndicator";
 import BottomPlayer from "@/features/audio/components/BottomPlayer";
 import { useSceneChecklist } from "../hooks/useSceneChecklist";
+import { colors } from "@/shared/theme/colors";
 
 const ViewSceneScreen: React.FC = () => {
   const navigation = useNavigation();
@@ -107,8 +108,8 @@ const styles = StyleSheet.create({
     top: 0,
   },
   sceneTitle: {
-    color: MD3Colors.primary100,
-    backgroundColor: 'rgba(0, 0, 0, .6)',
+    color: colors.onOverlay,
+    backgroundColor: colors.overlay,
     padding: 20,
     width: '100%',
     zIndex: 50,

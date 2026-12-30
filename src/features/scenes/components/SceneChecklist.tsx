@@ -1,7 +1,8 @@
 import React, { useCallback, useState } from 'react';
 import { SceneChecklistItemData } from '@/shared/types/scene';
 import { View, StyleSheet } from 'react-native';
-import { Chip, IconButton, MD3Colors, Text, TextInput } from 'react-native-paper';
+import { Chip, IconButton, Text, TextInput } from 'react-native-paper';
+import { colors } from '@/shared/theme/colors';
 
 interface SceneChecklistProps {
     checklistData: SceneChecklistItemData[];
@@ -125,7 +126,7 @@ const SceneChecklist: React.FC<SceneChecklistProps> = ({ checklistData, onItemUp
             {activeItemIndex === null ?
                 <View style={{
                     ...styles.editItemChip,
-                    backgroundColor: MD3Colors.primary90
+                    backgroundColor: colors.editRowBackground
                 }}>
                     <TextInput
                         style={styles.editItemInput}
@@ -164,7 +165,7 @@ const styles = StyleSheet.create({
         width: '100%',
         borderRadius: 8,
         padding: 8,
-        backgroundColor: MD3Colors.primary90
+        backgroundColor: colors.editRowBackground
     },
     editItemInput: {
         flexGrow: 1

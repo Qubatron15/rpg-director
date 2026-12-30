@@ -1,7 +1,8 @@
 import React from "react";
 import { SceneData } from "@/shared/types/scene";
-import { MD3Colors, Surface, Text } from "react-native-paper";
+import { Surface, Text } from "react-native-paper";
 import { StyleSheet, Image } from 'react-native';
+import { colors } from '@/shared/theme/colors';
 
 
 interface SceneTileProps {
@@ -50,8 +51,8 @@ const styles = StyleSheet.create({
         top: 0,
     },
     tileText: {
-        color: MD3Colors.primary100,
-        backgroundColor: 'rgba(0, 0, 0, .6)',
+        color: colors.onOverlay,
+        backgroundColor: colors.overlay,
         bottom: 0,
     }
 });

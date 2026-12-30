@@ -24,6 +24,7 @@ There are no tests. Don't run `npm run lint`: ESLint is not installed, and the c
 Read only what your task needs:
 
 - What the app does, what is planned and what is out of scope: `docs/product.md`
+- Changing the UI: `docs/design.md`
 - Any refactor work: `docs/refactor-plan.md`
 
 ## Maintaining the docs

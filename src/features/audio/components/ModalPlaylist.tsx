@@ -1,10 +1,11 @@
 import React, { useState } from 'react';
 import { View, StyleSheet, ScrollView } from 'react-native';
-import { Button, List, MD3Colors, Text } from 'react-native-paper';
+import { Button, List, Text } from 'react-native-paper';
 import { useSelector } from 'react-redux';
 import { useAudioPlayer } from '../hooks/useAudioPlayer';
 import { getAllScenes } from '@/features/scenes/store/scenesListSlice';
 import { SceneData } from '@/shared/types/scene';
+import { colors } from '@/shared/theme/colors';
 
 interface PlaylistItem {
     sceneId: string;
@@ -57,8 +58,8 @@ const ModalPlaylist: React.FC = () => {
                                 title={() => <Button
                                     icon={isItemPlaying ? 'pause' : 'play'}
                                     mode="contained"
-                                    buttonColor={MD3Colors.primary90}
-                                    textColor={MD3Colors.primary0}
+                                    buttonColor={colors.controlBackground}
+                                    textColor={colors.onControl}
                                     onPress={() => isItemPlaying ? pause() : play(item.uri)}>
                                     {item.name}
                                 </Button>} />
