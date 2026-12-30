@@ -1,7 +1,7 @@
 import React, { useEffect } from "react";
 import { View, StyleSheet, Image, ScrollView } from "react-native";
 import { Chip, Divider, FAB, Surface, Text } from "react-native-paper";
-import { useNavigation, useRoute } from "@react-navigation/native";
+import { useNavigation, useRoute } from "expo-router";
 import { useSelector } from "react-redux";
 import type { RootState } from "@/store/store";
 import { getSceneById } from "../store/scenesListSlice";

@@ -1,5 +1,5 @@
 import { useCallback, useEffect, useRef, useState } from 'react';
-import { useFocusEffect, useNavigation } from '@react-navigation/native';
+import { useFocusEffect, useNavigation } from 'expo-router';
 import { SceneChecklistItemData, SceneData } from '@/shared/types/scene';
 import { useUpdateSceneMutation } from '../store/scenesApi';
 

@@ -6,9 +6,10 @@ let hasEnded = false;
 
 // Without this call expo-audio stops the music of other apps. These values keep what expo-av did:
 // on iOS it plays along with them and follows the silent switch, on Android it lowers their volume.
-// Playback pauses in the background on both.
+// Playback pauses in the background on both. On Android `playsInSilentMode: false` would also block
+// playback while the ringer is on silent or vibrate, which expo-av did not do.
 const audioModeReady = setAudioModeAsync({
-  playsInSilentMode: false,
+  playsInSilentMode: Platform.OS === 'android',
   interruptionMode: Platform.OS === 'android' ? 'duckOthers' : 'mixWithOthers',
   shouldPlayInBackground: false,
 }).catch((error) => console.error('Error setting the audio mode:', error));
