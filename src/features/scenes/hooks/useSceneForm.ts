@@ -3,6 +3,7 @@ import { Alert } from 'react-native';
 import { useDispatch, useSelector } from 'react-redux';
 import * as ImagePicker from 'expo-image-picker';
 import { SceneChecklistItemData, SceneData } from '@/shared/types/scene';
+import { isSupportedSoundtrackUrl } from '@/shared/utils/soundtrack-url';
 import type { RootState } from '@/store/store';
 import { getSceneById } from '../store/scenesListSlice';
 import { useAddNewSceneMutation, useUpdateSceneMutation } from '../store/scenesApi';
@@ -40,10 +41,13 @@ export const useSceneForm = (sceneId: string | undefined, onSaved: () => void) =
     })
   }, [selectedSceneData])
 
+  const soundtrack = formValues.sceneSoundtrack.trim();
+  const soundtrackValid = !soundtrack || isSupportedSoundtrackUrl(soundtrack);
+
   // setting the form validity
   useEffect(
-    () => setFormValid(!!(formDirty && formValues.sceneName && !addSceneQuery.isLoading && !updateSceneQuery.isLoading)),
-    [formDirty, formValues, addSceneQuery, updateSceneQuery]
+    () => setFormValid(!!(formDirty && formValues.sceneName && soundtrackValid && !addSceneQuery.isLoading && !updateSceneQuery.isLoading)),
+    [formDirty, formValues, soundtrackValid, addSceneQuery, updateSceneQuery]
   );
 
   // checking the camera permissions
@@ -110,11 +114,10 @@ export const useSceneForm = (sceneId: string | undefined, onSaved: () => void) =
       id: selectedSceneData?.id,
       name: formValues.sceneName,
       description: formValues.sceneDescription,
-      soundtrack: formValues.sceneSoundtrack,
+      soundtrack,
       image: formValues.image,
       checklist: formValues.checklist
     };
-    console.log(formSceneData);
 
     try {
       let result;
@@ -160,6 +163,7 @@ export const useSceneForm = (sceneId: string | undefined, onSaved: () => void) =
     formValues,
     formDirty,
     formValid,
+    soundtrackValid,
     handleTextChange,
     handleChecklistItemChange,
     pickImageFromGallery,

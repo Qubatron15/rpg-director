@@ -9,7 +9,7 @@ All code is in `src/`:
 | `app/` | Expo Router. Route files only re-export a screen; `_layout.tsx` sets up the providers and the navigation stack. |
 | `features/<feature>/` | Everything one feature needs: `screens/`, `components/`, `hooks/`, `store/` and, for device APIs, `services/`. Create only the folders the feature uses. |
 | `services/` | Access to data outside the app, used by features. Today only the mocked backend. |
-| `shared/` | Types and theme used by more than one layer or feature. No app logic. |
+| `shared/` | Types, theme and small pure helpers used by more than one layer or feature. No app logic. |
 | `store/store.ts` | Combines the feature reducers into one Redux store. |
 
 ## Dependency rules

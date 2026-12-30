@@ -20,6 +20,7 @@ const SceneFormScreen: React.FC = () => {
     formValues,
     formDirty,
     formValid,
+    soundtrackValid,
     handleTextChange,
     handleChecklistItemChange,
     pickImageFromGallery,
@@ -124,6 +125,9 @@ const SceneFormScreen: React.FC = () => {
           onChangeText={text => handleTextChange('sceneSoundtrack', text)}
           mode="outlined"
         />
+        <HelperText type="error" visible={!soundtrackValid}>
+          Soundtrack must be an http:// or https:// URL
+        </HelperText>
 
         <Button
           icon="content-save"

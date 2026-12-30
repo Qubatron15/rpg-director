@@ -24,12 +24,15 @@ The game master plays the soundtrack of any scene during a session, without leav
 3. The "Add music by editing scene data" button is always disabled and only serves as a hint. The soundtrack URL is set in the scene form.
 4. Clicking outside the playlist closes it. The music keeps playing.
 
+Only `http://` and `https://` URLs are played. Pressing a track with any other URL does nothing.
+
 ## Edge cases
 
 Expected:
 
 - Only one track plays at a time, except for the flaw below.
 - Music keeps playing when the user moves between screens. Opening a scene does not start its soundtrack.
+- Android and iOS release builds block plain `http://` by default, so such soundtracks may play only on web and in development.
 
 Known flaws, not fixed yet:
 
