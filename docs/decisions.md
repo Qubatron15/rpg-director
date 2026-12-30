@@ -2,6 +2,10 @@
 
 Newest first. Each entry says what was decided, why, and what was rejected, in 2–3 sentences.
 
+## 2026-12-30: `expo-asset` and `query-string` as direct dependencies
+
+Both are listed in `package.json` although nothing in `src/` imports them, because the web build fails without them: Expo's build tooling needs `expo-asset` at the top level of `node_modules`, and `expo-router` 4 imports `query-string` without declaring it. Relying on npm to place them there was rejected, because an ordinary update can move or drop them. Check whether they are still needed at each Expo SDK upgrade.
+
 ## 2026-12-28: Code grouped by feature
 
 Code in `src/` is grouped by feature (`features/scenes`, `features/audio`), not by type (all components together, all hooks together). AI agents write most of the code, and this way one task loads one folder. Grouping by type was rejected because a single change would be spread across the whole project.
