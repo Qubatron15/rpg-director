@@ -28,14 +28,12 @@ export const useSceneChecklist = (selectedSceneData: SceneData | undefined) => {
         // Screen is unfocused
         if (!selectedSceneData || !checklistChanged) return;
 
-        try {
-          requestUpdateScene({
-            ...selectedSceneData,
-            checklist: sceneChecklist
-          });
-        } catch (error) {
+        requestUpdateScene({
+          ...selectedSceneData,
+          checklist: sceneChecklist
+        }).unwrap().catch((error) => {
           console.error("Failed to update scene checklist:", error);
-        }
+        });
       };
     }, [checklistChanged])
   );
