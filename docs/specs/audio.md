@@ -43,7 +43,7 @@ Known flaws, not fixed yet:
 - Scenes with the same soundtrack URL are treated as one track, so all of them show as playing.
 - Deleting the scene whose soundtrack is playing does not stop the music. The track disappears from the playlist, and only the bar can pause it.
 
-Dark mode and accessibility gaps: `docs/design.md`.
+Accessibility gaps: `docs/design.md`.
 
 ## Out of scope
 

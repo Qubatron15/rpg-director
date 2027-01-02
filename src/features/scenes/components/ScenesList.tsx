@@ -3,7 +3,6 @@ import { Text } from 'react-native-paper';
 import { useSelector } from 'react-redux';
 import { getAllScenes } from '../store/scenesListSlice';
 import { SceneData } from '@/shared/types/scene';
-import { colors } from '@/shared/theme/colors';
 import { useHasNoScenes } from '../hooks/useHasNoScenes';
 import ScenesListItem from './ScenesListItem';
 
@@ -57,7 +56,6 @@ const styles = StyleSheet.create({
     padding: 20,
   },
   emptyText: {
-    color: colors.onScreenBackground,
     textAlign: 'center',
   }
 });

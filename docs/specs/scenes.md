@@ -52,7 +52,7 @@ Known flaws, not fixed yet:
 - In the map view, the player moves to the top of the screen.
 - On web, the browser's back button resets the switcher to the list. The arrow in the header keeps it.
 
-Missing error state, and dark mode and accessibility gaps: `docs/design.md`.
+Missing error state and accessibility gaps: `docs/design.md`.
 
 ## Out of scope
 
