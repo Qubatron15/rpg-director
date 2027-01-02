@@ -40,7 +40,7 @@ Expected:
 
 Known flaws, not fixed yet:
 
-- **Lost edits:** tick an item in the scene view, edit the scene and save. On leaving the view, the scene goes back to its state from before the edit, apart from the ticks.
+- **Lost edits:** after saving the form, tick an item and leave the scene view before the list has loaded again (about 0.3 s). The scene goes back to its state from before the edit (from the code, not reproduced).
 - **Overwritten typing:** after ticking an item and opening the form at once, the tick is still being saved. When it finishes, the form resets and loses what was typed.
 - Renaming a ticked item unticks it.
 - Removing an earlier item while renaming moves the rename to the next item.
