@@ -1,6 +1,6 @@
 import React, { useState, useCallback } from 'react';
 import { View, StyleSheet, Image, ScrollView } from 'react-native';
-import { Button, HelperText, TextInput, Text, IconButton, Menu, Surface, Divider } from 'react-native-paper';
+import { Button, HelperText, TextInput, IconButton, Menu, Surface, Divider, useTheme } from 'react-native-paper';
 import { useNavigation, useRoute } from 'expo-router';
 import LoaderIndicator from '../components/LoaderIndicator';
 import SceneChecklist from '../components/SceneChecklist';
@@ -11,6 +11,7 @@ import { colors } from '@/shared/theme/colors';
 const SceneFormScreen: React.FC = () => {
   const navigation = useNavigation();
   const route = useRoute();
+  const theme = useTheme();
 
   const sceneId = (route.params as { sceneId: string } | undefined)?.sceneId;
 
@@ -48,6 +49,11 @@ const SceneFormScreen: React.FC = () => {
     takePhoto();
   };
 
+  // Pasted text may contain line breaks, even in a single-line input
+  const handleNameChange = (text: string) => {
+    handleTextChange('sceneName', text.replace(/[\r\n]+/g, ' '));
+  };
+
   return (
     <ScrollView style={styles.container}>
       <LoaderIndicator />
@@ -83,25 +89,37 @@ const SceneFormScreen: React.FC = () => {
         </Menu>
 
 
-        <Text
-          style={styles.sceneTitle}
-          variant="headlineMedium"
-          numberOfLines={2}>
-          {`${isEditing ? 'Editing' : 'Adding'}:\n"${formValues.sceneName || 'new scene'}"`}
-        </Text>
+        <View style={styles.sceneTitle}>
+          <TextInput
+            value={formValues.sceneName}
+            onChangeText={handleNameChange}
+            mode="flat"
+            placeholder="Scene name"
+            accessibilityLabel="Scene name"
+            style={styles.sceneTitleInput}
+            contentStyle={theme.fonts.headlineMedium}
+            textColor={colors.onOverlay}
+            placeholderTextColor={colors.placeholderOnOverlay}
+            underlineColor={colors.onOverlay}
+            activeUnderlineColor={colors.onOverlay}
+            right={
+              <TextInput.Icon
+                icon="pencil"
+                color={colors.onOverlay}
+                accessibilityLabel="Edit scene name"
+              />
+            }
+          />
+          <HelperText
+            type="error"
+            visible={formDirty && !formValues.sceneName}
+            style={styles.sceneTitleError}>
+            Scene name is required
+          </HelperText>
+        </View>
       </Surface>
 
       <View style={styles.form}>
-        <TextInput
-          label="Name"
-          value={formValues.sceneName}
-          onChangeText={text => handleTextChange('sceneName', text)}
-          mode="outlined"
-        />
-        <HelperText type="error" visible={formDirty && !formValues.sceneName}>
-          Scene name is required
-        </HelperText>
-
         <TextInput
           label="Description"
           value={formValues.sceneDescription}
@@ -174,11 +192,16 @@ const styles = StyleSheet.create({
     margin: 20
   },
   sceneTitle: {
-    color: colors.onOverlay,
     backgroundColor: colors.overlay,
-    padding: 10,
     zIndex: 50,
     width: '100%'
+  },
+  sceneTitleInput: {
+    backgroundColor: 'transparent',
+  },
+  sceneTitleError: {
+    color: colors.errorOnOverlay,
+    paddingHorizontal: 16,
   },
   button: {
     margin: '10%',

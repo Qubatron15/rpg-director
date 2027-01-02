@@ -8,6 +8,8 @@ export const colors = {
   /** Text and buttons placed on top of a scene image. */
   overlay: 'rgba(0, 0, 0, .6)',
   onOverlay: MD3Colors.primary100,
+  placeholderOnOverlay: MD3Colors.primary80,
+  errorOnOverlay: MD3Colors.error90,
 
   /** Player and playlist buttons. */
   controlBackground: MD3Colors.primary90,

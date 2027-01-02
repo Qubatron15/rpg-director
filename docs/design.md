@@ -37,7 +37,7 @@ Rules for new and changed UI:
 
 Current gaps:
 
-- No icon button has an `accessibilityLabel`, including the view switcher and the floating buttons.
+- No icon button has an `accessibilityLabel`, except the pencil in the scene form title. This includes the view switcher and the floating buttons.
 - The playlist modal is always white, so its title is almost invisible in dark mode.
 - In dark mode the screen background stays light, because only Paper follows the system setting and the navigation theme does not. Text placed directly on the background, such as descriptions and headings, is almost invisible.
 - Checklist chips are 32 high.
