@@ -1,7 +1,11 @@
 import React, { useCallback, useLayoutEffect } from 'react';
-import { View, StyleSheet, ScrollView } from 'react-native';
-import { Button, HelperText, TextInput, Divider } from 'react-native-paper';
+import { KeyboardAvoidingView, View, StyleSheet, ScrollView } from 'react-native';
+import { Button, HelperText, TextInput, useTheme } from 'react-native-paper';
 import { useNavigation, useRoute } from 'expo-router';
+import { useHeaderHeight } from 'expo-router/react-navigation';
+import { useSafeAreaInsets } from 'react-native-safe-area-context';
+import FormSection from '../components/FormSection';
+import GrowingTextInput from '../components/GrowingTextInput';
 import LoaderIndicator from '../components/LoaderIndicator';
 import SceneChecklist from '../components/SceneChecklist';
 import SceneImagePicker from '../components/SceneImagePicker';
@@ -11,6 +15,9 @@ import { useSceneForm } from '../hooks/useSceneForm';
 const SceneFormScreen: React.FC = () => {
   const navigation = useNavigation();
   const route = useRoute();
+  const theme = useTheme();
+  const insets = useSafeAreaInsets();
+  const headerHeight = useHeaderHeight();
 
   const sceneId = (route.params as { sceneId: string } | undefined)?.sceneId;
 
@@ -34,65 +41,83 @@ const SceneFormScreen: React.FC = () => {
   }, [navigation, isEditing]);
 
   return (
-    <ScrollView style={styles.container}>
+    // The offset leaves out the bottom inset: the bar doesn't need that space above an open keyboard.
+    <KeyboardAvoidingView
+      style={styles.container}
+      behavior="padding"
+      keyboardVerticalOffset={headerHeight - insets.bottom}
+    >
       <LoaderIndicator />
 
-      <SceneImagePicker
-        image={formValues.image}
-        onPickFromGallery={pickImageFromGallery}
-        onTakePhoto={takePhoto}
-      />
-
-      <View style={styles.form}>
-        <TextInput
-          label="Name"
-          value={formValues.sceneName}
-          onChangeText={text => handleTextChange('sceneName', text)}
-          mode="outlined"
-        />
-        <HelperText type="error" visible={formDirty && !formValues.sceneName}>
-          Scene name is required
-        </HelperText>
-
-        <TextInput
-          label="Description"
-          value={formValues.sceneDescription}
-          onChangeText={text => handleTextChange('sceneDescription', text)}
-          mode="outlined"
-          multiline={true}
+      <ScrollView style={styles.container} keyboardShouldPersistTaps="handled">
+        <SceneImagePicker
+          image={formValues.image}
+          onPickFromGallery={pickImageFromGallery}
+          onTakePhoto={takePhoto}
         />
 
-        <Divider style={{ marginTop: 15, marginBottom: 15 }}/>
+        <View style={styles.form}>
+          <FormSection icon="text-box-outline" title="Details">
+            <TextInput
+              label="Name *"
+              value={formValues.sceneName}
+              onChangeText={text => handleTextChange('sceneName', text)}
+              mode="outlined"
+            />
+            <HelperText type="error" visible={formDirty && !formValues.sceneName}>
+              Scene name is required
+            </HelperText>
 
-        <SceneChecklist
-          onItemUpdate={handleChecklistItemChange}
-          checklistData={formValues?.checklist ?? []}>
-        </SceneChecklist>
+            <GrowingTextInput
+              label="Description"
+              value={formValues.sceneDescription}
+              onChangeText={text => handleTextChange('sceneDescription', text)}
+            />
+          </FormSection>
 
-        <Divider style={{ marginTop: 15, marginBottom: 15 }}/>
+          <FormSection icon="music-note" title="Soundtrack">
+            <TextInput
+              label="Link to audio"
+              value={formValues.sceneSoundtrack}
+              onChangeText={text => handleTextChange('sceneSoundtrack', text)}
+              mode="outlined"
+            />
+            <HelperText type={soundtrackValid ? 'info' : 'error'}>
+              {soundtrackValid
+                ? 'Optional. Starts with http:// or https://'
+                : 'Soundtrack must be an http:// or https:// URL'}
+            </HelperText>
+          </FormSection>
 
-        <TextInput
-          label="Soundtrack"
-          value={formValues.sceneSoundtrack}
-          onChangeText={text => handleTextChange('sceneSoundtrack', text)}
-          mode="outlined"
-        />
-        <HelperText type="error" visible={!soundtrackValid}>
-          Soundtrack must be an http:// or https:// URL
-        </HelperText>
+          <FormSection icon="format-list-checks" title="Checklist">
+            <SceneChecklist
+              onItemUpdate={handleChecklistItemChange}
+              checklistData={formValues?.checklist ?? []}>
+            </SceneChecklist>
+          </FormSection>
+        </View>
+      </ScrollView>
 
+      <View
+        style={[
+          styles.saveBar,
+          {
+            backgroundColor: theme.colors.background,
+            borderTopColor: theme.colors.outlineVariant,
+            paddingBottom: 10 + insets.bottom,
+          },
+        ]}>
         <Button
           icon="content-save"
           mode="contained"
-          compact={true}
-          style={styles.button}
+          contentStyle={styles.saveButtonContent}
           disabled={!formValid}
           onPress={handleFormSubmit}
         >
-          {isEditing ? 'Update' : 'Add'}
+          {isEditing ? 'Save changes' : 'Add scene'}
         </Button>
       </View>
-    </ScrollView>
+    </KeyboardAvoidingView>
   );
 };
 
@@ -102,10 +127,16 @@ const styles = StyleSheet.create({
   },
   form: {
     padding: 20,
+    gap: 20,
   },
-  button: {
-    margin: '10%',
-    width: '80%',
+  saveBar: {
+    paddingHorizontal: 20,
+    paddingTop: 10,
+    borderTopWidth: 1,
+  },
+  // Paper's default button is 40 high.
+  saveButtonContent: {
+    minHeight: 48,
   },
 });
 

@@ -1,7 +1,7 @@
 import React, { useCallback, useState } from 'react';
 import { SceneChecklistItemData } from '@/shared/types/scene';
 import { View, StyleSheet } from 'react-native';
-import { Chip, IconButton, Text, TextInput, useTheme } from 'react-native-paper';
+import { Chip, IconButton, TextInput, useTheme } from 'react-native-paper';
 
 interface SceneChecklistProps {
     checklistData: SceneChecklistItemData[];
@@ -101,8 +101,6 @@ const SceneChecklist: React.FC<SceneChecklistProps> = ({ checklistData, onItemUp
 
     return (
         <View>
-            <Text variant="headlineSmall">Checklist</Text>
-
             {/* The inputs use the deprecated blurOnSubmit, because react-native-web ignores submitBehavior */}
 
             {/* EXISTING ITEMS LIST */}
