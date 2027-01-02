@@ -22,7 +22,7 @@ Every screen or list that shows loaded data needs all four:
 | State | Expected | Today |
 |---|---|---|
 | Loading | Spinner on first load, progress bar at the top for later requests | Implemented |
-| Empty | Short text saying what is missing and how to add it | Not implemented: the scene list is blank |
+| Empty | Short text saying what is missing and how to add it | Implemented for the scene list |
 | Error | Message for the user and a way to retry | Not implemented: errors reach the console at most |
 | Data | The content | Implemented |
 
@@ -39,6 +39,6 @@ Current gaps:
 
 - No icon button has an `accessibilityLabel`, including the view switcher and the floating buttons.
 - The playlist modal is always white, so its title is almost invisible in dark mode.
-- In dark mode the screen background stays light, because only Paper follows the system setting and the navigation theme does not. Text placed directly on the background, such as descriptions and headings, is almost invisible.
+- In dark mode the screen background stays light, because only Paper follows the system setting and the navigation theme does not. Text placed directly on the background, such as descriptions and headings, is almost invisible unless it uses `onScreenBackground` from `colors.ts`, as the empty scene list does.
 - Checklist chips are 32 high.
 - Larger system font sizes have not been checked.
