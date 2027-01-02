@@ -6,45 +6,48 @@ import { useUpdateSceneMutation } from '../store/scenesApi';
 export const useSceneChecklist = (selectedSceneData: SceneData | undefined) => {
   const navigation = useNavigation();
   const [sceneChecklist, setSceneChecklist] = useState<SceneChecklistItemData[]>([])
-  const [checklistChanged, setChecklistChanged] = useState<boolean>(false);
-  const checklistChangedRef = useRef(checklistChanged);
+  const checklistChangedRef = useRef(false);
+  const latestRef = useRef({ selectedSceneData, sceneChecklist });
+  latestRef.current = { selectedSceneData, sceneChecklist };
   const [requestUpdateScene, updateSceneQuery] = useUpdateSceneMutation();
 
   useEffect(() => {
     if (selectedSceneData) {
-      setSceneChecklist([...(selectedSceneData.checklist?.map(item => ({ name: item.name, checked: item.checked })) ?? [])])
+      // Ticks made while a refetch was pending are not saved yet, so keep them
+      const keepLocalTicks = checklistChangedRef.current;
+      setSceneChecklist(prevChecklist => selectedSceneData.checklist?.map((item, i) => ({
+        name: item.name,
+        checked: keepLocalTicks && prevChecklist[i]?.name === item.name ? prevChecklist[i].checked : item.checked
+      })) ?? [])
     }
   }, [selectedSceneData, navigation]);
 
   /**
    * Update scene items list (if changed) when leaving the screen.
-   * It saves the array captured at the first toggle, and sees later toggles only because
-   * `toggleItem` mutates the items.
+   * The callback is created once, so it reads the current scene and checklist through refs.
    */
   useFocusEffect(
     useCallback(() => {
       // Screen is focused
       return () => {
         // Screen is unfocused
-        if (!selectedSceneData || !checklistChanged) return;
+        const { selectedSceneData, sceneChecklist } = latestRef.current;
+        if (!selectedSceneData || !checklistChangedRef.current) return;
 
-        try {
-          requestUpdateScene({
-            ...selectedSceneData,
-            checklist: sceneChecklist
-          });
-        } catch (error) {
+        checklistChangedRef.current = false;
+        requestUpdateScene({
+          ...selectedSceneData,
+          checklist: sceneChecklist
+        }).unwrap().catch((error) => {
           console.error("Failed to update scene checklist:", error);
-        }
+        });
       };
-    }, [checklistChanged])
+    }, [])
   );
 
   const toggleItem = (index: number) => {
-    setChecklistChanged(true);
-    const updatdChecklist = [...sceneChecklist];
-    updatdChecklist[index].checked = !sceneChecklist[index].checked
-    setSceneChecklist(updatdChecklist);
+    checklistChangedRef.current = true;
+    setSceneChecklist(prevChecklist => prevChecklist.map((item, i) => i === index ? { ...item, checked: !item.checked } : item));
   }
 
   return { sceneChecklist, toggleItem };

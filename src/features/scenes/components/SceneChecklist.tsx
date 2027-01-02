@@ -78,6 +78,12 @@ const SceneChecklist: React.FC<SceneChecklistProps> = ({ checklistData, onItemUp
         const updatdChecklist = [...checklistData];
         updatdChecklist.splice(index, 1);
         onItemUpdate(updatdChecklist);
+
+        // keep the rename on the same item when the list shifts
+        if (activeItemIndex !== null && index < activeItemIndex) {
+            setActiveItemIndex(activeItemIndex - 1);
+        }
+
         setFormDirty(true);
     }
 
