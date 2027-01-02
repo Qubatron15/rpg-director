@@ -38,6 +38,6 @@ Rules for new and changed UI:
 
 Current gaps:
 
-- These icon buttons have no `accessibilityLabel`: all buttons of the bottom player, and in the scene form the add image button and the checklist's plus and check buttons.
+- These icon buttons have no `accessibilityLabel`: all buttons of the bottom player, and in the scene form the checklist's plus and check buttons.
 - Checklist chips are 32 high.
 - Larger system font sizes have not been checked.

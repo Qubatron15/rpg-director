@@ -38,7 +38,8 @@ const ThemedStack = () => {
       {/* iOS 26+ makes the header transparent by default, and the screens would start under it. */}
       <Stack screenOptions={{ headerTransparent: false }}>
         <Stack.Screen name="index" options={{ title: 'Scenes' }} />
-        <Stack.Screen name="scene-form" options={{ title: 'Add/Edit scene' }} />
+        {/* The form replaces this title with "New scene" or "Edit scene". */}
+        <Stack.Screen name="scene-form" options={{ title: 'Scene' }} />
         <Stack.Screen name="view-scene" options={{ title: 'Scene' }} />
       </Stack>
     </ThemeProvider>
