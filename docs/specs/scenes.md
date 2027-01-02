@@ -20,9 +20,9 @@ The game master prepares scenes before a session, then opens them during play to
 
 **View**
 
-1. The screen shows the image, name, description and checklist. Missing parts are left out.
+1. The screen shows the image, name, description and checklist. Missing parts are left out. The full name is on the image, on as many lines as it needs.
 2. Pressing a checklist item ticks or unticks it. Ticks are saved when the user leaves the screen, not on each press.
-3. The pencil button opens the form.
+3. The pencil button in the header opens the form.
 
 **Add and edit**
 

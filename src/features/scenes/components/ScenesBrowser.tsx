@@ -1,8 +1,9 @@
 import { useNavigation } from 'expo-router';
 import React, { useCallback, useEffect } from 'react';
 import { View, StyleSheet } from 'react-native';
-import { FAB, IconButton, SegmentedButtons, Text, useTheme } from 'react-native-paper';
+import { FAB, SegmentedButtons, Text, useTheme } from 'react-native-paper';
 import { useSelector } from 'react-redux';
+import HeaderIconButton from './HeaderIconButton';
 import ScenesList from './ScenesList';
 import ScenesMap from './ScenesMap';
 import BottomPlayer from '@/features/audio/components/BottomPlayer';
@@ -22,16 +23,14 @@ const ScenesBrowser: React.FC = () => {
     useEffect(() => {
         navigation.setOptions({
             headerRight: () => (
-                <IconButton
+                <HeaderIconButton
                     icon="refresh"
-                    iconColor={colors.onSurface}
-                    style={styles.refreshButton}
                     accessibilityLabel="Refresh scenes"
                     onPress={() => refreshScenesList('')}
                 />
             ),
         });
-    }, [navigation, refreshScenesList, colors.onSurface]);
+    }, [navigation, refreshScenesList]);
 
     return (
         <View style={styles.view}>
@@ -86,12 +85,6 @@ const ScenesBrowser: React.FC = () => {
 const styles = StyleSheet.create({
     view: {
         height: '100%',
-    },
-    // Paper cuts off the hitSlop of IconButton, so the button itself has to be 48 x 48.
-    refreshButton: {
-        width: 48,
-        height: 48,
-        borderRadius: 24,
     },
     topBar: {
         flexDirection: 'row',

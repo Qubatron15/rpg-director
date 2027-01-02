@@ -38,6 +38,6 @@ Rules for new and changed UI:
 
 Current gaps:
 
-- Icon buttons other than the refresh button and the view switcher have no `accessibilityLabel`, including the floating edit button.
+- These icon buttons have no `accessibilityLabel`: all buttons of the bottom player, and in the scene form the add image button and the checklist's plus and check buttons.
 - Checklist chips are 32 high.
 - Larger system font sizes have not been checked.
