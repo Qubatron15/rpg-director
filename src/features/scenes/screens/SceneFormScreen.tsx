@@ -35,10 +35,13 @@ const SceneFormScreen: React.FC = () => {
     handleFormSubmit
   } = useSceneForm(sceneId, handleSaved);
 
+  // Follows the name field as the user types. The header cuts a long title to one line.
+  const title = `${isEditing ? 'Edit' : 'Add'} ${formValues.sceneName.trim() || 'scene'}`;
+
   // A layout effect, so that the title is right before the screen is painted.
   useLayoutEffect(() => {
-    navigation.setOptions({ title: isEditing ? 'Edit scene' : 'New scene' });
-  }, [navigation, isEditing]);
+    navigation.setOptions({ title });
+  }, [navigation, title]);
 
   return (
     // The offset leaves out the bottom inset: the bar doesn't need that space above an open keyboard.
@@ -89,7 +92,7 @@ const SceneFormScreen: React.FC = () => {
             </HelperText>
           </FormSection>
 
-          <FormSection icon="format-list-checks" title="Checklist">
+          <FormSection icon="format-list-checks" title="Scene items">
             <SceneChecklist
               onItemUpdate={handleChecklistItemChange}
               checklistData={formValues?.checklist ?? []}>
