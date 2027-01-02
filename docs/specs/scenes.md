@@ -43,7 +43,6 @@ Known flaws, not fixed yet:
 - **Lost edits:** tick an item in the scene view, edit the scene and save. On leaving the view, the scene goes back to its state from before the edit, apart from the ticks.
 - **Overwritten typing:** after ticking an item and opening the form at once, the tick is still being saved. When it finishes, the form resets and loses what was typed.
 - Renaming a ticked item unticks it.
-- Removing an earlier item while renaming moves the rename to the next item.
 - Saving the form drops a rename that was not confirmed, and a new item that was typed but not added.
 - A name made only of spaces is accepted.
 - After a page reload, the edit form is empty and in "Adding" mode, so saving would create a new scene.
