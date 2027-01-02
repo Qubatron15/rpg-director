@@ -26,7 +26,7 @@ The game master prepares scenes before a session, then opens them during play to
 
 **Add and edit**
 
-1. The "New scene" button opens an empty form; Edit opens it filled in. The fields are name, description, checklist, soundtrack URL and image.
+1. The plus button opens an empty form; Edit opens it filled in. The fields are name, description, checklist, soundtrack URL and image.
 2. Only the name is required. The soundtrack must be empty or an `http://` or `https://` URL; otherwise the form shows an error. The save button is active once something has changed and both fields are valid.
 3. The image comes from the gallery or the camera, and replaces the previous one. The app asks for camera permission as soon as the form opens.
 4. In the checklist, the plus button or Enter adds the typed item (Enter keeps the focus, so several can be typed in a row), a press ticks an item, the cross removes it, and a long press renames it. The check button or Enter confirms the new name; a long press on another item also confirms it. An item name cannot be empty or only spaces, and is saved without spaces around it.

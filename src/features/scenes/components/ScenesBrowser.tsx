@@ -75,7 +75,7 @@ const ScenesBrowser: React.FC = () => {
             <FAB
                 style={styles.addButton}
                 icon="plus"
-                label="New scene"
+                accessibilityLabel="New scene"
                 onPress={handleAddScene}
             />
             <BottomPlayer />
