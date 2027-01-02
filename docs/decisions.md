@@ -2,6 +2,10 @@
 
 Newest first. Each entry says what was decided, why, and what was rejected, in 2–3 sentences.
 
+## 2027-01-02: Scene list in a `FlatList`
+
+Every scene carries its full image, so the list renders only the scenes near the visible area. `FlatList` cannot change its number of columns, so switching between list and tiles creates a new list, which starts at the top. Rejected: the earlier `ScrollView`, which kept the scroll position but rendered every image at once.
+
 ## 2026-12-30: No secrets in the app, and the backend checks its own data
 
 No API key or database credential ships in the app, because anything in the bundle can be extracted. The future backend must validate scene data itself, including the soundtrack URL, because the check in `src/shared/utils/soundtrack-url.ts` can be bypassed. Rejected: sending an API key from the client, as the old Neurelo integration was written to do, and relying only on the checks in the app.
