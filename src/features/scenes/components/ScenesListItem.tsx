@@ -1,4 +1,4 @@
-import React, { useCallback, useState } from "react";
+import React, { useCallback, useRef, useState } from "react";
 import { Menu } from "react-native-paper";
 import { SceneData } from "@/shared/types/scene";
 import SceneTile from "./SceneTile";
@@ -15,10 +15,15 @@ const ScenesListItem: React.FC<ScenesListItemProps> = ({ sceneData, viewMode }: 
     const navigation = useNavigation();
     const deleteScene = useDeleteScene(sceneData);
 
+    const tileRef = useRef<React.ComponentRef<typeof View>>(null);
     const [menuVisible, setMenuVisible] = useState(false);
+    const [menuAnchorSize, setMenuAnchorSize] = useState<{ width: number, height: number } | null>(null);
 
     const handleOpenMenu = useCallback(() => {
-        setMenuVisible(true);
+        tileRef.current?.measure((_x, _y, width, height) => {
+            setMenuAnchorSize({ width, height });
+            setMenuVisible(true);
+        });
     }, []);
 
     const handleCloseMenu = useCallback(() => {
@@ -42,6 +47,7 @@ const ScenesListItem: React.FC<ScenesListItemProps> = ({ sceneData, viewMode }: 
 
     return (
         <View
+            ref={tileRef}
             style={
                 {
                     ...styles.tile,
@@ -49,22 +55,27 @@ const ScenesListItem: React.FC<ScenesListItemProps> = ({ sceneData, viewMode }: 
                 }
             }
         >
-            <Menu
-                visible={menuVisible}
-                onDismiss={handleCloseMenu}
-                anchor={
-                    <Pressable onPress={handleViewScene} onLongPress={handleOpenMenu}>
-                        <SceneTile sceneData={sceneData} viewMode={viewMode} />
-                    </Pressable>
-                }
-            >
+            <Pressable onPress={handleViewScene} onLongPress={handleOpenMenu}>
+                <SceneTile sceneData={sceneData} viewMode={viewMode} />
+            </Pressable>
+            {/* On mount, a hidden Menu focuses its anchor, and the browser scrolls the list to it. So the Menu
+                is mounted on the first long press, with an empty anchor of the tile's size to keep its position. */}
+            {menuAnchorSize && (
+                <View style={styles.menuAnchor}>
+                    <Menu
+                        visible={menuVisible}
+                        onDismiss={handleCloseMenu}
+                        anchor={<View style={menuAnchorSize} />}
+                    >
 
-                <Menu.Item onPress={handleViewScene} title="View" />
-                <Menu.Item onPress={handleEditScene} title="Edit" />
-                <Menu.Item onPress={handleDeleteScene} title="Delete" />
-                <Menu.Item onPress={() => { }} title="IDK - move?" />
+                        <Menu.Item onPress={handleViewScene} title="View" />
+                        <Menu.Item onPress={handleEditScene} title="Edit" />
+                        <Menu.Item onPress={handleDeleteScene} title="Delete" />
+                        <Menu.Item onPress={() => { }} title="IDK - move?" />
 
-            </Menu>
+                    </Menu>
+                </View>
+            )}
         </View>
     )
 }
@@ -73,7 +84,13 @@ const styles = StyleSheet.create({
     tile: {
         marginBottom: '4%',
         height: 'auto'
+    },
+    menuAnchor: {
+        position: 'absolute',
+        top: 0,
+        left: 0,
+        pointerEvents: 'none'
     }
 });
 
-export default ScenesListItem;
+export default React.memo(ScenesListItem);
