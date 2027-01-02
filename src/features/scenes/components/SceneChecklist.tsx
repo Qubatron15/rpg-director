@@ -15,11 +15,17 @@ const SceneChecklist: React.FC<SceneChecklistProps> = ({ checklistData, onItemUp
     const [activeItemData, setActiveItemData] = useState<SceneChecklistItemData>({ checked: false, name: '' });
     const [newItemData, setNewItemData] = useState<SceneChecklistItemData>({ checked: false, name: '' });
 
+    const activeItemName = activeItemData.name.trim();
+    const newItemName = newItemData.name.trim();
+
     const submitItemChange = (newSelectedIndex: number) => {
+        // an empty name can't be confirmed, the rename stays open
+        if (activeItemIndex !== null && !activeItemName) return;
+
         // the "V" button in the chip
         if (newSelectedIndex == activeItemIndex) {
             const updatdChecklist = [...checklistData];
-            updatdChecklist[activeItemIndex!] = activeItemData;
+            updatdChecklist[activeItemIndex!] = { ...activeItemData, name: activeItemName };
             onItemUpdate(updatdChecklist);
 
             setActiveItemData({
@@ -33,7 +39,7 @@ const SceneChecklist: React.FC<SceneChecklistProps> = ({ checklistData, onItemUp
         // selecting other chip than the current
         if (formDirty) {
             const updatdChecklist = [...checklistData];
-            updatdChecklist[activeItemIndex!] = activeItemData;
+            updatdChecklist[activeItemIndex!] = { ...activeItemData, name: activeItemName };
             onItemUpdate(updatdChecklist);
         }
 
@@ -82,8 +88,10 @@ const SceneChecklist: React.FC<SceneChecklistProps> = ({ checklistData, onItemUp
     }
 
     const handleAddNewItem = () => {
+        if (!newItemName) return;
+
         const updatdChecklist = [...checklistData];
-        updatdChecklist.push(newItemData);
+        updatdChecklist.push({ ...newItemData, name: newItemName });
         setNewItemData({ name: '', checked: false });
         onItemUpdate(updatdChecklist);
         setFormDirty(true);
@@ -109,6 +117,7 @@ const SceneChecklist: React.FC<SceneChecklistProps> = ({ checklistData, onItemUp
                                 onPress={() => submitItemChange(activeItemIndex)}
                                 icon="check"
                                 size={25}
+                                disabled={!activeItemName}
                             />
                         </View>
                     );
@@ -144,7 +153,7 @@ const SceneChecklist: React.FC<SceneChecklistProps> = ({ checklistData, onItemUp
                     <IconButton
                         icon="plus"
                         size={25}
-                        disabled={!newItemData.name}
+                        disabled={!newItemName}
                         onPress={handleAddNewItem}
                     />
                 </View>
