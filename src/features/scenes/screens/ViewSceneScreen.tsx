@@ -1,11 +1,12 @@
 import React, { useEffect } from "react";
 import { View, StyleSheet, Image, ScrollView } from "react-native";
-import { Chip, Divider, FAB, Surface, Text } from "react-native-paper";
+import { Chip, Divider, Surface, Text } from "react-native-paper";
 import { useNavigation, useRoute } from "expo-router";
 import { useSelector } from "react-redux";
 import type { RootState } from "@/store/store";
 import { getSceneById } from "../store/scenesListSlice";
 import { SceneChecklistItemData } from "@/shared/types/scene";
+import HeaderIconButton from "../components/HeaderIconButton";
 import LoaderIndicator from "../components/LoaderIndicator";
 import BottomPlayer from "@/features/audio/components/BottomPlayer";
 import { useSceneChecklist } from "../hooks/useSceneChecklist";
@@ -21,15 +22,19 @@ const ViewSceneScreen: React.FC = () => {
     if (!selectedSceneData) {
       navigation.navigate("index"); // TODO - here we can consider fetching only one scene from DB if it's missing
     } else {
-      navigation.setOptions({ title: selectedSceneData.name });
+      navigation.setOptions({
+        headerRight: () => (
+          <HeaderIconButton
+            icon="pencil-outline"
+            accessibilityLabel="Edit scene"
+            onPress={() => navigation.navigate('scene-form', { sceneId: selectedSceneData.id })}
+          />
+        ),
+      });
     }
   }, [selectedSceneData, navigation]);
 
   const { sceneChecklist, toggleItem } = useSceneChecklist(selectedSceneData);
-
-  const handleEditScene = () => {
-    navigation.navigate('scene-form', { sceneId: selectedSceneData.id });
-  }
 
   if (!selectedSceneData) return null;
 
@@ -45,8 +50,7 @@ const ViewSceneScreen: React.FC = () => {
 
           <Text
             style={styles.sceneTitle}
-            variant="headlineMedium"
-            numberOfLines={1}>
+            variant="headlineMedium">
             {selectedSceneData.name}
           </Text>
         </Surface>
@@ -74,11 +78,6 @@ const ViewSceneScreen: React.FC = () => {
           </View>
         </View>
       </ScrollView>
-      <FAB
-        style={styles.editSceneButton}
-        icon="pencil"
-        onPress={handleEditScene}
-      />
       <BottomPlayer />
     </View>
   );
@@ -90,8 +89,9 @@ const styles = StyleSheet.create({
   },
   banner: {
     width: '100%',
-    height: '20%',
     minHeight: 190,
+    // Keeps part of the image visible above a long name.
+    paddingTop: 80,
 
     position: 'relative',
 
@@ -126,11 +126,6 @@ const styles = StyleSheet.create({
   },
   itemChip: {
     maxWidth: '100%'
-  },
-  editSceneButton: {
-    position: 'absolute',
-    bottom: 100,
-    right: 20,
   },
 });
 

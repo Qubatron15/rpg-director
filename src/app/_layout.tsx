@@ -39,7 +39,7 @@ const ThemedStack = () => {
       <Stack screenOptions={{ headerTransparent: false }}>
         <Stack.Screen name="index" options={{ title: 'Scenes' }} />
         <Stack.Screen name="scene-form" options={{ title: 'Add/Edit scene' }} />
-        <Stack.Screen name="view-scene" />
+        <Stack.Screen name="view-scene" options={{ title: 'Scene' }} />
       </Stack>
     </ThemeProvider>
   );
