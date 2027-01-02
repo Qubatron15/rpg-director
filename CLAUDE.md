@@ -2,7 +2,7 @@
 
 A mobile and web app that helps a tabletop RPG game master prepare and run scenes: image, description, checklist and soundtrack.
 
-Stack: Expo with Expo Router, React Native, TypeScript, Redux Toolkit (with RTK Query), React Native Paper, expo-av. Versions are in `package.json`.
+Stack: Expo with Expo Router, React Native, TypeScript, Redux Toolkit (with RTK Query), React Native Paper, expo-audio. Versions are in `package.json`.
 
 ## Commands
 

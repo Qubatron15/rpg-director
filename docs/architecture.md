@@ -9,7 +9,7 @@ All code is in `src/`:
 | `app/` | Expo Router. Route files only re-export a screen; `_layout.tsx` sets up the providers and the navigation stack. |
 | `features/<feature>/` | Everything one feature needs: `screens/`, `components/`, `hooks/`, `store/` and, for device APIs, `services/`. Create only the folders the feature uses. |
 | `services/` | Access to data outside the app, used by features. Today only the mocked backend. |
-| `shared/` | Types and theme used by more than one layer or feature. No app logic. |
+| `shared/` | Types, theme and small pure helpers used by more than one layer or feature. No app logic. |
 | `store/store.ts` | Combines the feature reducers into one Redux store. |
 
 ## Dependency rules
@@ -33,7 +33,7 @@ Agree on any new import between features with the user, and add it to rule 3.
 **Audio:** component → `useAudioPlayer` → `audioSlice` and `audio-service.ts`.
 
 - The slice holds what the UI shows: the current URL and whether it is playing. The hook updates it first, then calls the service.
-- The service holds the `expo-av` sound object in a module-level variable, so only one sound can be loaded at a time.
+- The service holds the `expo-audio` player in a module-level variable and releases it before creating the next one, so only one track can be loaded at a time.
 
 ## State
 
@@ -46,7 +46,7 @@ Put state in Redux only when more than one screen or feature needs it.
 
 ## Platform differences
 
-There are no platform-specific files or `Platform` checks. The same code behaves differently on web because of the libraries:
+There are no platform-specific files, and the only `Platform` checks are the audio settings in `audio-service.ts`. The same code behaves differently on web because of the libraries:
 
 - `Alert.alert` does nothing. Don't rely on it for messages the user must see.
 - Camera permission always counts as granted.

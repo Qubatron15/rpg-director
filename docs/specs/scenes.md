@@ -26,7 +26,7 @@ The game master prepares scenes before a session, then opens them during play to
 **Add and edit**
 
 1. The plus button opens an empty form; Edit opens it filled in. The fields are name, description, checklist, soundtrack URL and image.
-2. Only the name is required. The save button is active once something has changed and the name is not empty.
+2. Only the name is required. The soundtrack must be empty or an `http://` or `https://` URL; otherwise the form shows an error. The save button is active once something has changed and both fields are valid.
 3. The image comes from the gallery or the camera, and replaces the previous one. The app asks for camera permission as soon as the form opens.
 4. In the checklist, the plus button adds the typed item, a press ticks an item, the cross removes it, and a long press renames it. The check button confirms the new name; a long press on another item also confirms it.
 5. Saving returns to the previous screen. Going back without saving discards the changes, without a warning.
@@ -67,3 +67,4 @@ Missing empty and error states, and dark mode and accessibility gaps: `docs/desi
 - An edited name shows in the scene view and on the list.
 - Two items ticked in the scene view are still ticked after going back and opening the scene again.
 - The form cannot be saved with an empty name.
+- The form cannot be saved with a soundtrack like `file:///x.mp3`, and shows an error. It can be saved with an empty one, `http://…` or `https://…`.

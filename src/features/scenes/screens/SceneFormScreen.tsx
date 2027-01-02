@@ -1,7 +1,7 @@
 import React, { useState, useCallback } from 'react';
 import { View, StyleSheet, Image, ScrollView } from 'react-native';
 import { Button, HelperText, TextInput, Text, IconButton, Menu, Surface, Divider } from 'react-native-paper';
-import { useNavigation, useRoute } from '@react-navigation/native';
+import { useNavigation, useRoute } from 'expo-router';
 import LoaderIndicator from '../components/LoaderIndicator';
 import SceneChecklist from '../components/SceneChecklist';
 import { useSceneForm } from '../hooks/useSceneForm';
@@ -20,6 +20,7 @@ const SceneFormScreen: React.FC = () => {
     formValues,
     formDirty,
     formValid,
+    soundtrackValid,
     handleTextChange,
     handleChecklistItemChange,
     pickImageFromGallery,
@@ -124,6 +125,9 @@ const SceneFormScreen: React.FC = () => {
           onChangeText={text => handleTextChange('sceneSoundtrack', text)}
           mode="outlined"
         />
+        <HelperText type="error" visible={!soundtrackValid}>
+          Soundtrack must be an http:// or https:// URL
+        </HelperText>
 
         <Button
           icon="content-save"
