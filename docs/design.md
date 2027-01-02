@@ -38,6 +38,6 @@ Rules for new and changed UI:
 
 Current gaps:
 
-- No icon button has an `accessibilityLabel`, including the view switcher and the floating buttons.
+- Icon buttons other than the refresh button and the view switcher have no `accessibilityLabel`, including the floating edit button.
 - Checklist chips are 32 high.
 - Larger system font sizes have not been checked.
