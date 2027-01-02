@@ -4,7 +4,7 @@ Newest first. Each entry says what was decided, why, and what was rejected, in 2
 
 ## 2026-12-30: No secrets in the app, and the backend checks its own data
 
-No API key or database credential ships in the app, because anything in the bundle can be extracted. The future backend must therefore authenticate users, and it must validate scene data itself, including the soundtrack URL, because the check in `src/shared/utils/soundtrack-url.ts` can be bypassed. Rejected: sending an API key from the client, as the old Neurelo integration was written to do, and relying only on the checks in the app.
+No API key or database credential ships in the app, because anything in the bundle can be extracted. The future backend must validate scene data itself, including the soundtrack URL, because the check in `src/shared/utils/soundtrack-url.ts` can be bypassed. Rejected: sending an API key from the client, as the old Neurelo integration was written to do, and relying only on the checks in the app.
 
 ## 2026-12-30: `expo-audio` instead of `expo-av`
 
