@@ -35,14 +35,12 @@ export const useSceneChecklist = (selectedSceneData: SceneData | undefined) => {
         if (!selectedSceneData || !checklistChangedRef.current) return;
 
         checklistChangedRef.current = false;
-        try {
-          requestUpdateScene({
-            ...selectedSceneData,
-            checklist: sceneChecklist
-          });
-        } catch (error) {
+        requestUpdateScene({
+          ...selectedSceneData,
+          checklist: sceneChecklist
+        }).unwrap().catch((error) => {
           console.error("Failed to update scene checklist:", error);
-        }
+        });
       };
     }, [])
   );
