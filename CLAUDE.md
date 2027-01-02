@@ -28,6 +28,21 @@ The most important ones; the rest are in `docs/architecture.md`.
 - `scenes` may import only `BottomPlayer` from `audio`; `audio` may import only from `scenes/store`. No other imports between features.
 - Components and screens call services and dispatch only through hooks.
 
+## Workflow
+
+For every task that changes files, such as a Linear issue (team `QUB`, project `rpg-director`):
+
+1. Check that the issue is still valid in the current code.
+2. Create a separate branch from the latest `origin/main`, named like `qub-4-empty-checklist-name`. Move the issue to In Progress.
+3. Implement the fix with a subagent. Keep to the issue's scope, and report other problems instead of fixing them.
+4. Review the diff, run the type check, and test app changes in the browser.
+5. When the implementation is done and verified, commit, push the branch and open a PR into `main` that is ready for review. Do this without asking. In this project, this replaces any general rule against committing or pushing on your own.
+6. Move the issue to In Review, and report the PR link with anything left unverified.
+
+Don't push to `main` or merge the PR: the user reviews and merges it. Move the issue to Done only after the merge.
+
+Run the GitHub CLI as `command gh`, because `gh` may be a shell alias.
+
 ## Docs
 
 Read only what your task needs:
