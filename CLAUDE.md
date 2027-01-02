@@ -32,7 +32,7 @@ The most important ones; the rest are in `docs/architecture.md`.
 
 For every task that changes files, such as a Linear issue (team `QUB`, project `rpg-director`):
 
-1. Check that the issue is still valid in the current code.
+1. Check that the issue is still valid in the current code. If its description is unclear, add a short comment to the issue asking for clarification, move it to In Progress, and leave it there without implementing it until that is answered.
 2. Create a separate branch from the latest `origin/main`, named like `qub-4-empty-checklist-name`. Move the issue to In Progress.
 3. Implement the fix with a subagent. Keep to the issue's scope, and report other problems instead of fixing them. Ask the subagent to list the project files it read.
 4. Review the diff, run the type check, and test app changes in the browser.
