@@ -101,6 +101,8 @@ const SceneChecklist: React.FC<SceneChecklistProps> = ({ checklistData, onItemUp
         <View>
             <Text variant="headlineSmall">Checklist</Text>
 
+            {/* The inputs use the deprecated blurOnSubmit, because react-native-web ignores submitBehavior */}
+
             {/* EXISTING ITEMS LIST */}
             <View style={styles.chipsContainer}>
                 {checklistData.map((itemData: SceneChecklistItemData, index: number) => {
@@ -111,6 +113,8 @@ const SceneChecklist: React.FC<SceneChecklistProps> = ({ checklistData, onItemUp
                                 label="Update item name"
                                 value={activeItemData.name}
                                 onChangeText={handleNameChange}
+                                onSubmitEditing={() => submitItemChange(activeItemIndex)}
+                                blurOnSubmit={false}
                                 mode="outlined"
                             />
                             <IconButton
@@ -148,6 +152,8 @@ const SceneChecklist: React.FC<SceneChecklistProps> = ({ checklistData, onItemUp
                         label="Add new item"
                         value={newItemData.name}
                         onChangeText={(value) => setNewItemData({ ...newItemData, name: value })}
+                        onSubmitEditing={handleAddNewItem}
+                        blurOnSubmit={false}
                         mode="outlined"
                     />
                     <IconButton

@@ -26,7 +26,7 @@ Agree on any new import between features with the user, and add it to rule 3.
 
 **Scenes:** screen or component → hook → RTK Query (`scenesApi.ts`) → `backend-service.ts`.
 
-- Loaded scenes are then copied into the `scenesList` slice by `useLoadScenes` and `useRefreshScenes`. The UI reads scenes from the slice, not from the RTK Query cache.
+- Loaded scenes are then copied into the `scenesList` slice by `useLoadScenes` and `useRefreshScenes`. The UI reads scenes from the slice, not from the RTK Query cache. Only the check for an empty list (`useHasNoScenes`) reads the cache, because the slice is also empty after a failed load.
 - Every add, update or delete invalidates the `Scenes` tag. RTK Query then loads the whole list again, and the hooks copy it again.
 - The API slice is still called `mongoDbApi`, a name from before the mock.
 
