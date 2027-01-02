@@ -26,9 +26,9 @@ The game master prepares scenes before a session, then opens them during play to
 
 **Add and edit**
 
-1. The plus button opens an empty form; Edit opens it filled in. The fields are name, description, checklist, soundtrack URL and image.
+1. The plus button opens an empty form titled "New scene"; Edit opens it filled in, titled "Edit scene". The fields are name, description, checklist, soundtrack URL and image.
 2. Only the name is required. The soundtrack must be empty or an `http://` or `https://` URL; otherwise the form shows an error. The save button is active once something has changed and both fields are valid.
-3. The image comes from the gallery or the camera, and replaces the previous one. The app asks for camera permission as soon as the form opens.
+3. The image comes from the gallery or the camera. Without an image, the form shows "Gallery" and "Camera" buttons. With one, "Change image" opens a menu with the same two choices, and the new image replaces the previous one. The app asks for camera permission as soon as the form opens.
 4. In the checklist, the plus button or Enter adds the typed item (Enter keeps the focus, so several can be typed in a row), a press ticks an item, the cross removes it, and a long press renames it. The check button or Enter confirms the new name; a long press on another item also confirms it. An item name cannot be empty or only spaces, and is saved without spaces around it.
 5. Saving returns to the previous screen. Going back without saving discards the changes, without a warning.
 
@@ -46,7 +46,7 @@ Known flaws, not fixed yet:
 - Renaming a ticked item unticks it.
 - Saving the form drops a rename that was not confirmed, and a new item that was typed but not added.
 - A scene name made only of spaces is accepted.
-- After a page reload, the edit form is empty and in "Adding" mode, so saving would create a new scene.
+- After a page reload, the edit form is empty and titled "New scene", so saving would create a new scene.
 - If updating a scene fails, the form still closes as if it was saved (from the code, not reproduced).
 - Every picked image is saved as `image/jpeg`, even a PNG. Browsers still show it.
 - In the map view, the player moves to the top of the screen.

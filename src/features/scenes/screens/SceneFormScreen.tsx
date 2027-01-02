@@ -1,11 +1,11 @@
-import React, { useState, useCallback } from 'react';
-import { View, StyleSheet, Image, ScrollView } from 'react-native';
-import { Button, HelperText, TextInput, Text, IconButton, Menu, Surface, Divider } from 'react-native-paper';
+import React, { useCallback, useLayoutEffect } from 'react';
+import { View, StyleSheet, ScrollView } from 'react-native';
+import { Button, HelperText, TextInput, Divider } from 'react-native-paper';
 import { useNavigation, useRoute } from 'expo-router';
 import LoaderIndicator from '../components/LoaderIndicator';
 import SceneChecklist from '../components/SceneChecklist';
+import SceneImagePicker from '../components/SceneImagePicker';
 import { useSceneForm } from '../hooks/useSceneForm';
-import { colors } from '@/shared/theme/colors';
 
 
 const SceneFormScreen: React.FC = () => {
@@ -28,68 +28,20 @@ const SceneFormScreen: React.FC = () => {
     handleFormSubmit
   } = useSceneForm(sceneId, handleSaved);
 
-  const [addImageMenuVisible, setAddImageMenuVisible] = useState(false);
-
-  const handleOpenMenu = useCallback(() => {
-    setAddImageMenuVisible(true);
-  }, []);
-
-  const handleCloseMenu = useCallback(() => {
-    setAddImageMenuVisible(false);
-  }, []);
-
-  const handleAddImageFromGallery = () => {
-    handleCloseMenu();
-    pickImageFromGallery();
-  };
-
-  const handleTakePhoto = () => {
-    handleCloseMenu();
-    takePhoto();
-  };
+  // A layout effect, so that the title is right before the screen is painted.
+  useLayoutEffect(() => {
+    navigation.setOptions({ title: isEditing ? 'Edit scene' : 'New scene' });
+  }, [navigation, isEditing]);
 
   return (
     <ScrollView style={styles.container}>
       <LoaderIndicator />
 
-      <Surface style={styles.banner} elevation={4}>
-        <Image
-          style={styles.sceneImage}
-          source={{ uri: formValues.image }}></Image>
-
-        <Menu
-          visible={addImageMenuVisible}
-          onDismiss={handleCloseMenu}
-          anchor={
-            <IconButton
-              icon="plus"
-              iconColor={colors.onOverlay}
-              containerColor={colors.overlay}
-              style={styles.addImageButton}
-              size={50}
-              onPress={handleOpenMenu}
-            />
-          }
-        >
-
-          <Menu.Item
-            onPress={handleAddImageFromGallery}
-            leadingIcon="image"
-            title="From gallery" />
-          <Menu.Item
-            onPress={handleTakePhoto}
-            leadingIcon="camera"
-            title="From camera" />
-        </Menu>
-
-
-        <Text
-          style={styles.sceneTitle}
-          variant="headlineMedium"
-          numberOfLines={2}>
-          {`${isEditing ? 'Editing' : 'Adding'}:\n"${formValues.sceneName || 'new scene'}"`}
-        </Text>
-      </Surface>
+      <SceneImagePicker
+        image={formValues.image}
+        onPickFromGallery={pickImageFromGallery}
+        onTakePhoto={takePhoto}
+      />
 
       <View style={styles.form}>
         <TextInput
@@ -150,35 +102,6 @@ const styles = StyleSheet.create({
   },
   form: {
     padding: 20,
-  },
-  banner: {
-    width: '100%',
-    height: '20%',
-    minHeight: 190,
-
-    position: 'relative',
-
-    display: 'flex',
-    flexDirection: 'column',
-    alignItems: 'flex-end',
-    justifyContent: 'space-between'
-  },
-  sceneImage: {
-    width: '100%',
-    height: '100%',
-    position: 'absolute',
-    left: 0,
-    top: 0,
-  },
-  addImageButton: {
-    margin: 20
-  },
-  sceneTitle: {
-    color: colors.onOverlay,
-    backgroundColor: colors.overlay,
-    padding: 10,
-    zIndex: 50,
-    width: '100%'
   },
   button: {
     margin: '10%',
