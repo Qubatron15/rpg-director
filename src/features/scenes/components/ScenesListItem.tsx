@@ -13,7 +13,7 @@ interface ScenesListItemProps {
 
 const ScenesListItem: React.FC<ScenesListItemProps> = ({ sceneData, viewMode }: ScenesListItemProps) => {
     const navigation = useNavigation();
-    const handleDeleteScene = useDeleteScene(sceneData);
+    const deleteScene = useDeleteScene(sceneData);
 
     const [menuVisible, setMenuVisible] = useState(false);
 
@@ -33,6 +33,11 @@ const ScenesListItem: React.FC<ScenesListItemProps> = ({ sceneData, viewMode }: 
     const handleEditScene = useCallback(() => {
         setMenuVisible(false);
         navigation.navigate('scene-form', { sceneId: sceneData.id });
+    }, []);
+
+    const handleDeleteScene = useCallback(() => {
+        setMenuVisible(false);
+        deleteScene();
     }, []);
 
     return (
