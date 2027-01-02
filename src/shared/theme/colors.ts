@@ -16,12 +16,4 @@ export const colors = {
   /** The most important player button: play / pause. */
   mainControlBackground: MD3Colors.primary60,
   onMainControl: MD3Colors.primary100,
-
-  /** Row with the input for adding or renaming a checklist item. */
-  editRowBackground: MD3Colors.primary90,
-
-  /** Text placed directly on the screen background, which stays light in dark mode. */
-  onScreenBackground: MD3Colors.neutral10,
-
-  modalBackground: 'white',
 };

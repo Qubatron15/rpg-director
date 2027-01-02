@@ -1,8 +1,7 @@
 import React, { useCallback, useState } from 'react';
 import { SceneChecklistItemData } from '@/shared/types/scene';
 import { View, StyleSheet } from 'react-native';
-import { Chip, IconButton, Text, TextInput } from 'react-native-paper';
-import { colors } from '@/shared/theme/colors';
+import { Chip, IconButton, Text, TextInput, useTheme } from 'react-native-paper';
 
 interface SceneChecklistProps {
     checklistData: SceneChecklistItemData[];
@@ -10,6 +9,9 @@ interface SceneChecklistProps {
 }
 
 const SceneChecklist: React.FC<SceneChecklistProps> = ({ checklistData, onItemUpdate }: SceneChecklistProps) => {
+    const theme = useTheme();
+    const editRowColor = { backgroundColor: theme.colors.primaryContainer };
+
     const [formDirty, setFormDirty] = useState<boolean>(false);
     const [activeItemIndex, setActiveItemIndex] = useState<number | null>(null);
     const [activeItemData, setActiveItemData] = useState<SceneChecklistItemData>({ checked: false, name: '' });
@@ -107,7 +109,7 @@ const SceneChecklist: React.FC<SceneChecklistProps> = ({ checklistData, onItemUp
             <View style={styles.chipsContainer}>
                 {checklistData.map((itemData: SceneChecklistItemData, index: number) => {
                     if (activeItemIndex === index) return (
-                        <View style={styles.editItemChip} key={index}>
+                        <View style={[styles.editItemChip, editRowColor]} key={index}>
                             <TextInput
                                 style={styles.editItemInput}
                                 label="Update item name"
@@ -143,10 +145,7 @@ const SceneChecklist: React.FC<SceneChecklistProps> = ({ checklistData, onItemUp
 
             {/* ADD NEW ITEM INPUT */}
             {activeItemIndex === null ?
-                <View style={{
-                    ...styles.editItemChip,
-                    backgroundColor: colors.editRowBackground
-                }}>
+                <View style={[styles.editItemChip, editRowColor]}>
                     <TextInput
                         style={styles.editItemInput}
                         label="Add new item"
@@ -185,8 +184,7 @@ const styles = StyleSheet.create({
         justifyContent: 'space-between',
         width: '100%',
         borderRadius: 8,
-        padding: 8,
-        backgroundColor: colors.editRowBackground
+        padding: 8
     },
     editItemInput: {
         flexGrow: 1

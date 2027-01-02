@@ -1,11 +1,12 @@
 import React, { useCallback, useState } from "react";
 import { StyleSheet } from "react-native";
-import { IconButton, Modal, Portal, Surface, Text } from "react-native-paper";
+import { IconButton, Modal, Portal, Surface, Text, useTheme } from "react-native-paper";
 import ModalPlaylist from "./ModalPlaylist";
 import { useAudioPlayer } from "../hooks/useAudioPlayer";
 import { colors } from "@/shared/theme/colors";
 
 const BottomPlayer: React.FC = () => {
+  const theme = useTheme();
   const { isPlaying, soundUri, play, pause } = useAudioPlayer();
 
   const [modalVisible, setModalVisible] = useState(false);
@@ -57,7 +58,7 @@ const BottomPlayer: React.FC = () => {
         <Modal
           visible={modalVisible}
           onDismiss={hideModal}
-          contentContainerStyle={styles.modalContainer}>
+          contentContainerStyle={[styles.modalContainer, { backgroundColor: theme.colors.surface }]}>
           <ModalPlaylist />
         </Modal>
       </Portal>
@@ -81,7 +82,6 @@ const styles = StyleSheet.create({
   },
   modalContainer: {
     height: '80%',
-    backgroundColor: colors.modalBackground,
     padding: 20,
     margin: 20
   }
