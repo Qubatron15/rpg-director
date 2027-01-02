@@ -46,6 +46,7 @@ const ScenesListItem: React.FC<ScenesListItemProps> = ({ sceneData, viewMode }: 
                 {
                     ...styles.tile,
                     width: viewMode === 'list' ? '100%' : '48%',
+                    marginBottom: viewMode === 'list' ? 8 : '4%',
                 }
             }
         >
@@ -71,7 +72,6 @@ const ScenesListItem: React.FC<ScenesListItemProps> = ({ sceneData, viewMode }: 
 
 const styles = StyleSheet.create({
     tile: {
-        marginBottom: '4%',
         height: 'auto'
     }
 });

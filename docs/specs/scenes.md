@@ -13,7 +13,7 @@ The game master prepares scenes before a session, then opens them during play to
 **Browse**
 
 1. The app opens on the list of all scenes, in the order they were added.
-2. The switcher changes between list, tiles and map. The refresh button loads the scenes again.
+2. The switcher changes between list, tiles and map. The refresh button loads the scenes again. In the list, a title takes up to two lines and all rows have the same height.
 3. Pressing a scene opens it. A long press opens a menu: View, Edit, Delete, and "IDK - move?", which does nothing.
 4. Delete removes the scene at once, without confirmation.
 
